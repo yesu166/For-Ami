@@ -52,69 +52,83 @@ function App() {
     if (!stage || !button) return false;
 
     const now = performance.now();
-    if (!force && now - lastDodgeAtRef.current < 230) return false;
+    if (!force && now - lastDodgeAtRef.current < 90) return false;
 
     const stageRect = stage.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
     const pointerX = clientX - stageRect.left;
     const pointerY = clientY - stageRect.top;
-    const buttonCenterX = buttonRect.left - stageRect.left + buttonRect.width / 2;
-    const buttonCenterY = buttonRect.top - stageRect.top + buttonRect.height / 2;
-    const pointerDistance = Math.hypot(pointerX - buttonCenterX, pointerY - buttonCenterY);
+    const currentX = buttonRect.left - stageRect.left + buttonRect.width / 2;
+    const currentY = buttonRect.top - stageRect.top + buttonRect.height / 2;
+    const distanceToPointer = Math.hypot(pointerX - currentX, pointerY - currentY);
 
-    if (!force && pointerDistance > 148) return false;
+    if (!force && distanceToPointer > 172) return false;
 
     const halfW = buttonRect.width / 2;
     const halfH = buttonRect.height / 2;
-    const minX = halfW + 8;
-    const maxX = stageRect.width - halfW - 8;
-    const minY = halfH + 7;
-    const maxY = stageRect.height - halfH - 7;
+    const pad = 10;
+    const minX = halfW + pad;
+    const maxX = stageRect.width - halfW - pad;
+    const minY = halfH + pad;
+    const maxY = stageRect.height - halfH - pad;
+    if (maxX <= minX || maxY <= minY) return false;
+
     const yesRect = yesRef.current?.getBoundingClientRect();
-    const yesCenterX = yesRect ? yesRect.left - stageRect.left + yesRect.width / 2 : stageRect.width * 0.28;
-    const yesCenterY = yesRect ? yesRect.top - stageRect.top + yesRect.height / 2 : stageRect.height / 2;
-    const yesHalfW = yesRect ? yesRect.width / 2 : 55;
-    const yesHalfH = yesRect ? yesRect.height / 2 : 24;
+    const yes = yesRect ? {
+      x: yesRect.left - stageRect.left + yesRect.width / 2,
+      y: yesRect.top - stageRect.top + yesRect.height / 2,
+      halfW: yesRect.width / 2,
+      halfH: yesRect.height / 2
+    } : null;
 
     const candidates = [];
-    const columns = [0.12, 0.36, 0.64, 0.88];
-    const rows = [0.24, 0.76];
-    for (const col of columns) {
-      for (const row of rows) {
+    const xSteps = [0.08, 0.26, 0.5, 0.74, 0.92];
+    const ySteps = [0.18, 0.82];
+
+    for (const xStep of xSteps) {
+      for (const yStep of ySteps) {
         candidates.push({
-          x: minX + (maxX - minX) * col,
-          y: minY + (maxY - minY) * row
+          x: minX + (maxX - minX) * xStep,
+          y: minY + (maxY - minY) * yStep
         });
       }
     }
-    for (let i = 0; i < 28; i++) {
+
+    for (let index = 0; index < 36; index += 1) {
       candidates.push({
-        x: minX + Math.random() * Math.max(1, maxX - minX),
-        y: minY + Math.random() * Math.max(1, maxY - minY)
+        x: minX + Math.random() * (maxX - minX),
+        y: minY + Math.random() * (maxY - minY)
       });
     }
 
-    const safeCandidates = candidates.filter((candidate) => {
-      const overlapsYes =
-        Math.abs(candidate.x - yesCenterX) < halfW + yesHalfW + 12 &&
-        Math.abs(candidate.y - yesCenterY) < halfH + yesHalfH + 9;
-      const tooCloseToCurrent = Math.hypot(candidate.x - buttonCenterX, candidate.y - buttonCenterY) < 78;
-      return !overlapsYes && !tooCloseToCurrent;
+    const available = candidates.filter((candidate) => {
+      const overlapsYes = yes &&
+        Math.abs(candidate.x - yes.x) < halfW + yes.halfW + 18 &&
+        Math.abs(candidate.y - yes.y) < halfH + yes.halfH + 14;
+      const movedEnough = Math.hypot(candidate.x - currentX, candidate.y - currentY) > 92;
+      return !overlapsYes && movedEnough;
     });
 
-    const pool = safeCandidates.length ? safeCandidates : candidates;
-    const destination = pool.reduce((best, candidate) => {
-      const score =
-        Math.hypot(candidate.x - pointerX, candidate.y - pointerY) +
-        Math.hypot(candidate.x - buttonCenterX, candidate.y - buttonCenterY) * 0.35 +
-        Math.random() * 34;
-      return !best || score > best.score ? { ...candidate, score } : best;
-    }, null);
+    const pool = available.length ? available : candidates;
+    let destination = pool[0];
+    let bestScore = -Infinity;
 
-    if (!destination) return false;
+    for (const candidate of pool) {
+      const fromPointer = Math.hypot(candidate.x - pointerX, candidate.y - pointerY);
+      const fromCurrent = Math.hypot(candidate.x - currentX, candidate.y - currentY);
+      const score = fromPointer * 1.25 + fromCurrent * 0.45 + Math.random() * 24;
+      if (score > bestScore) {
+        bestScore = score;
+        destination = candidate;
+      }
+    }
+
     lastDodgeAtRef.current = now;
-    setNoPosition({ x: destination.x, y: destination.y });
-    setNoMoves((moves) => moves + 1);
+    setNoPosition({
+      x: (destination.x / stageRect.width) * 100,
+      y: (destination.y / stageRect.height) * 100
+    });
+    setNoMoves((count) => count + 1);
     return true;
   };
 
@@ -123,13 +137,30 @@ function App() {
     dodgeNo(event.clientX, event.clientY);
   };
 
+  const handleNoPointerEnter = (event) => {
+    if (event.pointerType === "mouse") {
+      dodgeNo(event.clientX, event.clientY, true);
+    }
+  };
+
   const handleNoPointerDown = (event) => {
-    if (event.pointerType === "mouse") return;
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
     if (touchDodgesRef.current < 3) {
       event.preventDefault();
       touchDodgesRef.current += 1;
       dodgeNo(event.clientX, event.clientY, true);
     }
+  };
+
+  const handleNoClick = (event) => {
+    // Ignore the synthetic mouse click that can follow a pointer-triggered escape.
+    // Keyboard activation (detail === 0) remains available.
+    if (event.detail !== 0 && performance.now() - lastDodgeAtRef.current < 650) {
+      event.preventDefault();
+      return;
+    }
+    chooseNo();
   };
 
   const chooseYes = () => {
@@ -246,9 +277,10 @@ function App() {
             <button
               ref={noRef}
               className="no-btn"
+              onPointerEnter={handleNoPointerEnter}
               onPointerDown={handleNoPointerDown}
-              onClick={chooseNo}
-              style={noPosition ? { left: noPosition.x, top: noPosition.y } : undefined}
+              onClick={handleNoClick}
+              style={noPosition ? { left: `${noPosition.x}%`, top: `${noPosition.y}%` } : undefined}
             >Not sure</button>
           </div>
           <span className="question-foot">No pressure, promise.</span>
