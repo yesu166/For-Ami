@@ -1,15 +1,21 @@
 import "./scenes.css";
+import {createSfxManager, createMusicPlayer} from "./audio.js";
 
+const sfx = createSfxManager();
+const music = createMusicPlayer();
 const pages = [...document.querySelectorAll(".page")];
 const dots = [...document.querySelectorAll(".progress i")];
 const pageCount = document.getElementById("pageCount");
 let currentPage = 0;
+let finalLetterPlayed = false;
 pages.forEach((page, i) => {
   page.hidden = i !== 0;
   page.setAttribute("aria-hidden", i === 0 ? "false" : "true");
 });
 
 function showPage(index) {
+  // Leaving the music scene always stops playback; returning never resumes it.
+  if (currentPage === 3 && index !== 3) music.stopForNavigation();
   currentPage = Math.max(0, Math.min(pages.length - 1, index));
   pages.forEach((page, i) => {
     page.hidden = i !== currentPage;
@@ -21,6 +27,16 @@ function showPage(index) {
   window.scrollTo({top: 0, behavior: "smooth"});
 }
 
+const sfxToggle = document.getElementById("sfxToggle");
+const sfxLabel = document.getElementById("sfxLabel");
+sfxToggle.addEventListener("click", () => {
+  const enabled = !sfx.enabled;
+  sfx.setEnabled(enabled);
+  sfxToggle.setAttribute("aria-pressed", String(enabled));
+  sfxToggle.setAttribute("aria-label", enabled ? "Paper sound effects on" : "Paper sound effects off");
+  sfxLabel.textContent = enabled ? "SFX on" : "SFX off";
+});
+
 const openButton = document.getElementById("openLetter");
 openButton.addEventListener("pointerenter", event => {
   if (event.pointerType === "mouse") openButton.classList.add("priming");
@@ -29,10 +45,10 @@ openButton.addEventListener("pointerleave", () => openButton.classList.remove("p
 openButton.addEventListener("pointerdown", () => openButton.classList.add("priming"));
 function waitForEnvelope() {
   return new Promise(resolve => {
-    let settled = false;
+    let resolved = false;
     const done = () => {
-      if (settled) return;
-      settled = true;
+      if (resolved) return;
+      resolved = true;
       window.clearTimeout(fallback);
       resolve();
     };
@@ -52,51 +68,18 @@ function waitForEnvelope() {
 openButton.addEventListener("click", async () => {
   if (openButton.classList.contains("opened")) return;
   openButton.classList.add("opened");
+  sfx.play("open");
   await waitForEnvelope();
-  if (currentPage === 0) showPage(1);
-});
-document.querySelectorAll("[data-next]").forEach(button => {
-  button.addEventListener("click", () => showPage(currentPage + 1));
-});
-
-const audio = document.getElementById("song");
-const record = document.getElementById("record");
-const musicCard = document.querySelector(".music-card");
-const musicToggle = document.getElementById("musicToggle");
-const playIcon = document.getElementById("playIcon");
-const playLabel = document.getElementById("playLabel");
-const musicStatus = document.getElementById("musicStatus");
-
-function setMusicState(playing) {
-  record.classList.toggle("spinning", playing);
-  musicCard.classList.toggle("playing", playing);
-  playIcon.textContent = playing ? "❚❚" : "▶";
-  playLabel.textContent = playing ? "Pause the song" : "Play the song";
-  musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
-  document.dispatchEvent(new CustomEvent("forami:music", {detail: playing}));
-}
-
-musicToggle.addEventListener("click", async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      setMusicState(true);
-      musicStatus.textContent = "Let it play while you read, if you like.";
-    } catch {
-      setMusicState(false);
-      musicStatus.textContent = "Add music/your-song.mp3 to the project to enable playback.";
-    }
-  } else {
-    audio.pause();
-    setMusicState(false);
+  if (currentPage === 0) {
+    sfx.play("chime", {cooldown: 0});
+    showPage(1);
   }
 });
-
-audio.addEventListener("ended", () => {
-  setMusicState(false);
-});
-audio.addEventListener("error", () => {
-  setMusicState(false);
+document.querySelectorAll("[data-next]").forEach(button => {
+  button.addEventListener("click", () => {
+    sfx.play("turn");
+    showPage(currentPage + 1);
+  });
 });
 
 const arena = document.getElementById("arena");
@@ -104,98 +87,155 @@ const noButton = document.getElementById("noButton");
 const yesButton = document.getElementById("yesButton");
 const questionFoot = document.getElementById("questionFoot");
 const endingAck = document.getElementById("endingAck");
-const maxEscapes = 8;
-let escapeCount = 0;
-let touchCount = 0;
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const defaultFoot = "No pressure, promise.";
+const reducedFoot = "A calmer version here — choose Yes when you're ready.";
 let lastEscape = 0;
-let noIsSettled = false;
+let escapeIndex = 0;
+let lastDestination = null;
 
-function clampNoButton() {
-  if (!noButton.style.left) return;
-  const arenaRect = arena.getBoundingClientRect();
-  const noRect = noButton.getBoundingClientRect();
-  const halfW = noRect.width / 2;
-  const halfH = noRect.height / 2;
-  const minX = halfW + 8;
-  const maxX = arenaRect.width - halfW - 8;
-  const minY = halfH + 8;
-  const maxY = arenaRect.height - halfH - 8;
-  const currentX = noRect.left - arenaRect.left + halfW;
-  const currentY = noRect.top - arenaRect.top + halfH;
-  noButton.style.left = (Math.min(maxX, Math.max(minX, currentX)) / arenaRect.width * 100) + "%";
-  noButton.style.top = (Math.min(maxY, Math.max(minY, currentY)) / arenaRect.height * 100) + "%";
+function applyNoAvailability() {
+  const unavailable = reducedMotionQuery.matches;
+  noButton.disabled = unavailable;
+  noButton.classList.toggle("unavailable", unavailable);
+  if (unavailable) {
+    noButton.style.left = "";
+    noButton.style.top = "";
+    lastDestination = null;
+  }
+  questionFoot.textContent = unavailable ? reducedFoot : defaultFoot;
 }
+applyNoAvailability();
+if (reducedMotionQuery.addEventListener) reducedMotionQuery.addEventListener("change", applyNoAvailability);
+else reducedMotionQuery.addListener(applyNoAvailability);
 
-function escapeNo(pointerX, pointerY, force = false) {
-  if (noIsSettled) return;
-  const now = performance.now();
-  if (!force && now - lastEscape < 100) return;
-
+function arenaGeometry() {
   const arenaRect = arena.getBoundingClientRect();
   const noRect = noButton.getBoundingClientRect();
   const yesRect = yesButton.getBoundingClientRect();
-
-  const pointer = {
-    x: pointerX - arenaRect.left,
-    y: pointerY - arenaRect.top
-  };
-  const current = {
-    x: noRect.left - arenaRect.left + noRect.width / 2,
-    y: noRect.top - arenaRect.top + noRect.height / 2
-  };
-
-  const triggerDistance = window.innerWidth < 700 ? 120 : 160;
-  if (!force && Math.hypot(pointer.x - current.x, pointer.y - current.y) > triggerDistance) return;
-
+  const padding = window.innerWidth < 420 ? 6 : 8;
   const halfW = noRect.width / 2;
   const halfH = noRect.height / 2;
-  const padding = window.innerWidth < 420 ? 6 : 8;
-  const bounds = {
-    minX: halfW + padding,
-    maxX: arenaRect.width - halfW - padding,
-    minY: halfH + padding,
-    maxY: arenaRect.height - halfH - padding
+  const minX = halfW + padding;
+  const maxX = arenaRect.width - halfW - padding;
+  const minY = halfH + padding;
+  const maxY = arenaRect.height - halfH - padding;
+  const clampX = x => maxX >= minX ? Math.min(maxX, Math.max(minX, x)) : arenaRect.width / 2;
+  const clampY = y => maxY >= minY ? Math.min(maxY, Math.max(minY, y)) : arenaRect.height / 2;
+  return {arenaRect, noRect, yesRect, halfW, halfH, minX, maxX, minY, maxY, clampX, clampY};
+}
+
+function clampNoButton() {
+  if (!noButton.style.left || reducedMotionQuery.matches) return;
+  const {arenaRect, halfW, halfH, noRect, clampX, clampY} = arenaGeometry();
+  const x = clampX(noRect.left - arenaRect.left + halfW);
+  const y = clampY(noRect.top - arenaRect.top + halfH);
+  noButton.style.left = (x / arenaRect.width * 100) + "%";
+  noButton.style.top = (y / arenaRect.height * 100) + "%";
+  lastDestination = {x, y};
+}
+
+/* Pointer-aware escape: picks a safe destination away from the pointer,
+   clear of the Yes button and inside the arena, with no catchable state. */
+function escapeNo(pointerX, pointerY, force = false) {
+  if (reducedMotionQuery.matches || noButton.disabled) return;
+  const now = performance.now();
+  if (!force && now - lastEscape < 100) return;
+
+  const {arenaRect, noRect, yesRect, halfW, halfH, minX, maxX, minY, maxY, clampX, clampY} = arenaGeometry();
+  const rendered = {
+    x: noRect.left - arenaRect.left + halfW,
+    y: noRect.top - arenaRect.top + halfH
   };
+  const current = lastDestination
+    ? {x: clampX(lastDestination.x), y: clampY(lastDestination.y)}
+    : rendered;
+  const pointer = Number.isFinite(pointerX) && Number.isFinite(pointerY)
+    ? {x: pointerX - arenaRect.left, y: pointerY - arenaRect.top}
+    : rendered;
+
+  const triggerRadius = window.innerWidth < 700 ? 120 : 155;
+  if (!force && Math.hypot(pointer.x - rendered.x, pointer.y - rendered.y) > triggerRadius) return;
+
+  // Primary direction: directly away from the pointer.
+  let dirX = current.x - pointer.x;
+  let dirY = current.y - pointer.y;
+  const dirLen = Math.hypot(dirX, dirY);
+  if (dirLen < 1) {
+    const yesX = yesRect.left - arenaRect.left + yesRect.width / 2;
+    dirX = current.x >= yesX ? 1 : -1;
+    dirY = .3;
+  } else {
+    dirX /= dirLen;
+    dirY /= dirLen;
+  }
+  const travel = Math.max(90, Math.min(220, Math.hypot(arenaRect.width, arenaRect.height) * .45));
+  const preferred = {x: clampX(current.x + dirX * travel), y: clampY(current.y + dirY * travel)};
+
   const yes = {
     x: yesRect.left - arenaRect.left + yesRect.width / 2,
     y: yesRect.top - arenaRect.top + yesRect.height / 2,
     halfW: yesRect.width / 2,
     halfH: yesRect.height / 2
   };
-
-  const candidates = [];
-  for (let i = 0; i < 90; i++) {
-    candidates.push({
-      x: bounds.minX + Math.random() * Math.max(1, bounds.maxX - bounds.minX),
-      y: bounds.minY + Math.random() * Math.max(1, bounds.maxY - bounds.minY)
-    });
-  }
-
-  const minTravel = window.innerWidth < 420 ? 72 : 100;
   const overlapWithYes = point => {
-    const x = Math.max(0, halfW + yes.halfW + 6 - Math.abs(point.x - yes.x));
-    const y = Math.max(0, halfH + yes.halfH + 6 - Math.abs(point.y - yes.y));
-    return x * y;
+    const ox = Math.max(0, halfW + yes.halfW + 8 - Math.abs(point.x - yes.x));
+    const oy = Math.max(0, halfH + yes.halfH + 8 - Math.abs(point.y - yes.y));
+    return ox * oy;
   };
-  const safe = candidates.filter(point =>
-    overlapWithYes(point) === 0 && Math.hypot(point.x - current.x, point.y - current.y) > minTravel
-  );
-  const pool = safe.length ? safe : candidates;
+  const minTravel = window.innerWidth < 420 ? 62 : 88;
+  const candidates = [preferred];
+  const cols = 6;
+  const rows = 4;
+  for (let r = 0; r <= rows; r++) {
+    for (let c = 0; c <= cols; c++) {
+      candidates.push({
+        x: minX + (maxX - minX) * (c / cols),
+        y: minY + (maxY - minY) * (r / rows)
+      });
+    }
+  }
+  for (const scale of [1.35, 1.9]) {
+    candidates.push({x: clampX(current.x + dirX * travel * scale), y: clampY(current.y + dirY * travel * scale)});
+  }
+  candidates.push({x: minX, y: minY}, {x: maxX, y: minY}, {x: minX, y: maxY}, {x: maxX, y: maxY});
 
-  let destination = pool[0];
+  const jitterSeed = ++escapeIndex * .61803398875;
+  let destination = preferred;
   let bestScore = -Infinity;
-  pool.forEach(point => {
-    const distanceFromPointer = Math.hypot(point.x - pointer.x, point.y - pointer.y);
-    const distanceFromCurrent = Math.hypot(point.x - current.x, point.y - current.y);
-    const score = distanceFromPointer * 1.6 + distanceFromCurrent * .55 - overlapWithYes(point) * 10 + Math.random() * 28;
+
+  candidates.forEach((raw, i) => {
+    const point = {x: clampX(raw.x), y: clampY(raw.y)};
+    const distPointer = Math.hypot(point.x - pointer.x, point.y - pointer.y);
+    const distCurrent = Math.hypot(point.x - current.x, point.y - current.y);
+    const againstPointer = (point.x - current.x) * dirX + (point.y - current.y) * dirY;
+    const distPrevious = lastDestination ? Math.hypot(point.x - lastDestination.x, point.y - lastDestination.y) : 100;
+    const jitter = Math.sin((i + 1) * 12.9898 + jitterSeed * 78.233) * 8;
+    const score = distPointer * 1.8 + distCurrent * .7 + againstPointer * .9
+      + Math.min(distPrevious, 90) * .45 + jitter;
+    if (overlapWithYes(point) > 0 || distCurrent < minTravel) return;
     if (score > bestScore) {
       bestScore = score;
       destination = point;
     }
   });
 
+  // Tight-arena fallback: stay clear of Yes, then maximize distance from the pointer.
+  if (bestScore === -Infinity) {
+    candidates.forEach(raw => {
+      const point = {x: clampX(raw.x), y: clampY(raw.y)};
+      const score = -overlapWithYes(point) * 100
+        + Math.hypot(point.x - pointer.x, point.y - pointer.y) * 1.5
+        + Math.hypot(point.x - current.x, point.y - current.y) * .5;
+      if (score > bestScore) {
+        bestScore = score;
+        destination = point;
+      }
+    });
+  }
+
   lastEscape = now;
-  escapeCount++;
+  lastDestination = destination;
   noButton.style.left = (destination.x / arenaRect.width * 100) + "%";
   noButton.style.top = (destination.y / arenaRect.height * 100) + "%";
   noButton.classList.remove("dodge");
@@ -205,50 +245,43 @@ function escapeNo(pointerX, pointerY, force = false) {
   questionCard.classList.remove("react");
   void questionCard.offsetWidth;
   questionCard.classList.add("react");
-
-  if (escapeCount >= maxEscapes) {
-    noIsSettled = true;
-    noButton.classList.add("settled");
-    questionFoot.textContent = "Okay, you caught me. You can choose either one. ♡";
-  }
 }
 
 arena.addEventListener("pointermove", event => {
-  if (event.pointerType === "mouse") escapeNo(event.clientX, event.clientY);
+  if (event.pointerType === "mouse" || event.pointerType === "pen") escapeNo(event.clientX, event.clientY);
 });
 
 noButton.addEventListener("pointerenter", event => {
-  if (event.pointerType === "mouse") escapeNo(event.clientX, event.clientY, true);
+  if (event.pointerType !== "touch") escapeNo(event.clientX, event.clientY, true);
 });
 
 noButton.addEventListener("pointerdown", event => {
-  if (event.pointerType === "touch" || event.pointerType === "pen") {
-    if (touchCount < 2 && !noIsSettled) {
-      event.preventDefault();
-      touchCount++;
-      escapeNo(event.clientX, event.clientY, true);
-      if (touchCount >= 2) {
-        noIsSettled = true;
-        noButton.classList.add("settled");
-        questionFoot.textContent = "You caught it. You can choose either one. ♡";
-      }
-    }
-  }
+  event.preventDefault();
+  escapeNo(event.clientX, event.clientY, true);
+});
+
+noButton.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") event.preventDefault();
 });
 
 // Both answers lead to the same letter; only the tiny seal acknowledges the interaction.
 function finishQuestion() {
   document.querySelector('[data-page="4"]').classList.add("chosen");
   endingAck.textContent = "♡";
-  window.setTimeout(() => showPage(5), 180);
+  sfx.play("turn");
+  window.setTimeout(() => {
+    if (currentPage !== 4) return;
+    if (!finalLetterPlayed) {
+      finalLetterPlayed = true;
+      sfx.play("rustle", {cooldown: 0});
+    }
+    showPage(5);
+  }, 180);
 }
 
 noButton.addEventListener("click", event => {
-  if (event.detail !== 0 && performance.now() - lastEscape < 500 && !noIsSettled) {
-    event.preventDefault();
-    return;
-  }
-  finishQuestion();
+  event.preventDefault();
+  if (event.detail !== 0) escapeNo(event.clientX, event.clientY, true);
 });
 
 yesButton.addEventListener("click", () => {
@@ -259,17 +292,17 @@ window.addEventListener("resize", clampNoButton, {passive:true});
 window.addEventListener("orientationchange", () => setTimeout(clampNoButton, 120), {passive:true});
 
 document.getElementById("restart").addEventListener("click", () => {
-  escapeCount = 0;
-  touchCount = 0;
+  escapeIndex = 0;
   lastEscape = 0;
-  noIsSettled = false;
+  lastDestination = null;
   noButton.style.left = "";
   noButton.style.top = "";
-  noButton.classList.remove("settled", "dodge");
+  noButton.classList.remove("dodge");
   document.querySelector('[data-page="4"]').classList.remove("chosen", "react");
   openButton.classList.remove("priming", "opened");
   endingAck.textContent = "";
-  questionFoot.textContent = "No pressure, promise.";
+  finalLetterPlayed = false;
+  applyNoAvailability();
   showPage(0);
 });
 
