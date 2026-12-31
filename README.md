@@ -4,21 +4,23 @@ A standalone, single-file New Year story for Amirdha.
 
 ## Run it
 
-The entire experience is in `index.html`. No React, Vite, npm install, or build step is required.
-
-For local testing, serve the folder over HTTP:
-
 ```bash
-py -m http.server 5500
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5500.
+Build the production site into `dist/`:
 
-Three.js is imported directly from jsDelivr in the HTML module. An internet connection is needed for the 3D background and web fonts. The scrapbook story remains usable if WebGL is unavailable.
+```bash
+npm run build
+npm run preview
+```
+
+The story lives in `index.html` and `src/main.js`. Three.js is bundled locally by Vite and loaded on demand (skipped when `prefers-reduced-motion: reduce` is set). Google Fonts are still loaded from the web; the scrapbook story remains usable if WebGL is unavailable.
 
 ## Music
 
-Add your chosen audio file at `music/your-song.mp3`. Playback is user-controlled and starts only after the visitor presses Play.
+Add your chosen audio file at `public/music/your-song.mp3` (served as `music/your-song.mp3`). Playback is user-controlled and starts only after the visitor presses Play.
 
 ## Story
 
