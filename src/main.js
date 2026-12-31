@@ -27,9 +27,33 @@ openButton.addEventListener("pointerenter", event => {
 });
 openButton.addEventListener("pointerleave", () => openButton.classList.remove("priming"));
 openButton.addEventListener("pointerdown", () => openButton.classList.add("priming"));
-openButton.addEventListener("click", () => {
+function waitForEnvelope() {
+  return new Promise(resolve => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(fallback);
+      resolve();
+    };
+    // Safety net for browsers that do not report finished animations.
+    const fallback = window.setTimeout(done, 1400);
+    requestAnimationFrame(() => {
+      const running = openButton.getAnimations({subtree:true}).filter(animation => animation.playState !== "finished");
+      if (!running.length) {
+        done();
+        return;
+      }
+      Promise.allSettled(running.map(animation => animation.finished)).then(done);
+    });
+  });
+}
+
+openButton.addEventListener("click", async () => {
+  if (openButton.classList.contains("opened")) return;
   openButton.classList.add("opened");
-  window.setTimeout(() => showPage(1), 280);
+  await waitForEnvelope();
+  if (currentPage === 0) showPage(1);
 });
 document.querySelectorAll("[data-next]").forEach(button => {
   button.addEventListener("click", () => showPage(currentPage + 1));
@@ -79,9 +103,7 @@ const arena = document.getElementById("arena");
 const noButton = document.getElementById("noButton");
 const yesButton = document.getElementById("yesButton");
 const questionFoot = document.getElementById("questionFoot");
-const endingEyebrow = document.getElementById("endingEyebrow");
-const endingTitle = document.getElementById("endingTitle");
-const endingText = document.getElementById("endingText");
+const endingAck = document.getElementById("endingAck");
 const maxEscapes = 8;
 let escapeCount = 0;
 let touchCount = 0;
@@ -214,11 +236,10 @@ noButton.addEventListener("pointerdown", event => {
   }
 });
 
-function finishQuestion(eyebrow, title, text) {
+// Both answers lead to the same letter; only the tiny seal acknowledges the interaction.
+function finishQuestion() {
   document.querySelector('[data-page="4"]').classList.add("chosen");
-  endingEyebrow.textContent = eyebrow;
-  endingTitle.textContent = title;
-  endingText.textContent = text;
+  endingAck.textContent = "♡";
   window.setTimeout(() => showPage(5), 180);
 }
 
@@ -227,19 +248,11 @@ noButton.addEventListener("click", event => {
     event.preventDefault();
     return;
   }
-  finishQuestion(
-    "A LITTLE WISH, EITHER WAY",
-    "Here's to a lovely new chapter.",
-    "Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come."
-  );
+  finishQuestion();
 });
 
 yesButton.addEventListener("click", () => {
-  finishQuestion(
-    "THAT MAKES ME SMILE",
-    "Here's to a few more chapters.",
-    "I'd like that. Here's to more random conversations, unexpected laughs, and getting to know each other a little better along the way."
-  );
+  finishQuestion();
 });
 
 window.addEventListener("resize", clampNoButton, {passive:true});
@@ -255,6 +268,7 @@ document.getElementById("restart").addEventListener("click", () => {
   noButton.classList.remove("settled", "dodge");
   document.querySelector('[data-page="4"]').classList.remove("chosen", "react");
   openButton.classList.remove("priming", "opened");
+  endingAck.textContent = "";
   questionFoot.textContent = "No pressure, promise.";
   showPage(0);
 });

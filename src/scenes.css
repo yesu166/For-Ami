@@ -60,7 +60,8 @@
 @keyframes burstOut{0%{opacity:0;transform:translateY(6px) scale(.4) rotate(-20deg)}60%{opacity:1}100%{opacity:.95;transform:translateY(-52px) scale(1) rotate(16deg)}}
 
 /* Scene 3 — Letter: unfolding paper, progressive text, small stationery */
-.letter-stage,.ending-stage{position:relative;width:min(100%,650px);margin:0 auto}
+.letter-stage{position:relative;width:min(100%,650px);margin:0 auto}
+.ending-stage{position:relative;width:min(100%,700px);margin:0 auto}
 .letter-stage .letter-card,.ending-stage .ending-card{width:100%}
 .page[data-page="1"] .kicker{animation:welcomeRise .45s ease both}
 .page[data-page="1"] .letter-card{transform-origin:50% 10%;animation:letterUnfold .75s cubic-bezier(.2,.9,.25,1) .1s both}
@@ -214,27 +215,35 @@
 .page[data-page="4"].react .question-heart{animation:heartReact .4s ease-out}
 @keyframes heartReact{0%{transform:rotate(14deg) scale(1)}45%{transform:rotate(20deg) scale(1.22)}100%{transform:rotate(14deg) scale(1)}}
 
-/* Ending — a calm, settled composition */
+/* Scene 7 — Final letter: calm wash, scrapbook decor, settling paper, progressive ink */
 .page[data-page="5"] .kicker{animation:welcomeRise .45s ease both}
-.page[data-page="5"] .sparkles span{animation:starAppear .7s cubic-bezier(.22,1,.36,1) both}
-.page[data-page="5"] .sparkles span:nth-child(1){animation-delay:.12s}
-.page[data-page="5"] .sparkles span:nth-child(2){animation-delay:.24s}
-.page[data-page="5"] .sparkles span:nth-child(3){animation-delay:.36s}
-.page[data-page="5"] .ending-card{animation:endingSettle .8s cubic-bezier(.2,.9,.25,1) .18s both}
-@keyframes endingSettle{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.page[data-page="5"] .ending-card > *{animation:welcomeRise .55s ease both}
-.page[data-page="5"] .ending-card > :nth-child(1){animation-delay:.34s}
-.page[data-page="5"] .ending-card > :nth-child(2){animation-delay:.44s}
-.page[data-page="5"] .ending-card > :nth-child(3){animation-delay:.56s}
-.page[data-page="5"] .ending-card > :nth-child(4){animation-delay:.68s}
-.page[data-page="5"] .ending-card > :nth-child(5){animation-delay:.8s}
-.page[data-page="5"] .restart{animation:welcomeRise .45s ease .95s both}
-
-.ending-deco{position:absolute;pointer-events:none;color:#d8a56e;z-index:2}
-.ending-deco.d1{left:-10px;top:52px;font-size:26px;color:#e7aab8;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .5s both}
-.ending-deco.d2{right:-8px;top:30px;font-size:20px;color:#b8c9d9;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .66s both}
-.ending-deco.d3{right:-4px;bottom:36px;font-size:16px;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .8s both}
-@keyframes decoDrift{from{opacity:0;transform:translateY(18px) rotate(-18deg) scale(.7)}to{opacity:.9;transform:translateY(0) rotate(8deg) scale(1)}}
+.page[data-page="5"] .ending-stage:before{animation:endingWash .9s ease .02s both}
+@keyframes endingWash{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.page[data-page="5"] .ending-clip{animation:clipIn .6s cubic-bezier(.22,1,.36,1) .14s both}
+.page[data-page="5"] .ending-stamp{animation:stampSettle .6s cubic-bezier(.22,1,.36,1) .2s both}
+.page[data-page="5"] .ending-botanical{animation:sprigIn .7s cubic-bezier(.22,1,.36,1) .26s both}
+.page[data-page="5"] .ending-star.es1{animation:starAppear .7s ease .32s both,starBlink 4s ease-in-out 1.1s infinite}
+.page[data-page="5"] .ending-star.es2{animation:starAppear .7s ease .4s both,starBlink 4.4s ease-in-out 1.4s infinite}
+.page[data-page="5"] .ending-star.es3{animation:starAppear .7s ease .48s both,starBlink 3.8s ease-in-out 1.8s infinite}
+.page[data-page="5"] .ending-card{animation:endingSettle .75s cubic-bezier(.2,.9,.25,1) .36s both}
+@keyframes endingSettle{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes letterLine{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.page[data-page="5"] .ending-card .eyebrow{animation:letterLine .45s ease .5s both}
+.page[data-page="5"] .ending-card h2{animation:letterLine .55s ease .6s both}
+.page[data-page="5"] .ending-rule{animation:letterLine .45s ease .7s both}
+.page[data-page="5"] .ending-body p{animation:letterLine .45s ease both}
+.page[data-page="5"] .ending-body p:nth-child(1){animation-delay:.78s}
+.page[data-page="5"] .ending-body p:nth-child(2){animation-delay:.88s}
+.page[data-page="5"] .ending-body p:nth-child(3){animation-delay:.98s}
+.page[data-page="5"] .ending-body p:nth-child(4){animation-delay:1.08s}
+.page[data-page="5"] .ending-body p:nth-child(5){animation-delay:1.18s}
+.page[data-page="5"] .ending-body p:nth-child(6){animation-delay:1.28s}
+.page[data-page="5"] .ending-body p:nth-child(7){animation-delay:1.38s}
+.page[data-page="5"] .ending-divider{animation:letterLine .45s ease 1.5s both}
+.page[data-page="5"] .ending-close{animation:letterLine .55s ease 1.58s both}
+.page[data-page="5"] .ending-sign{animation:letterLine .55s ease 1.7s both}
+.page[data-page="5"] .ending-ack{animation:starAppear .45s ease 1.82s both}
+.page[data-page="5"] .restart{animation:welcomeRise .45s ease 1.9s both}
 
 @media(max-width:700px){
   .tape.one{top:-5px}
@@ -259,13 +268,14 @@
   .tonearm{width:64px;height:82px;right:-4px;top:-8px}
   .question-star.q1{left:14px;top:16px;font-size:14px}
   .question-star.q2{left:24px;bottom:18px;font-size:11px}
-  .ending-deco.d1{left:-4px;top:44px;font-size:20px}
-  .ending-deco.d2{right:-4px;top:24px;font-size:16px}
-  .ending-deco.d3{right:-2px;bottom:26px;font-size:14px}
+  .ending-clip{right:14px;top:0;width:18px;height:36px}
+  .ending-stamp{left:10px;top:0}
+  .ending-star.es1{font-size:11px}
+  .ending-star.es2,.ending-star.es3{font-size:10px}
 }
 @media(max-width:360px){
   .paper-bird{--bird-travel:92px}
-  .petal.p3,.mini-star.s2,.stationery.seal-mark,.sprout.s2,.ending-deco.d3{display:none}
+  .petal.p3,.mini-star.s2,.stationery.seal-mark,.sprout.s2{display:none}
   .flower.c{left:24%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -274,4 +284,5 @@
   .music-card.playing .sound-waves{opacity:.8!important}
   .paper-bird{animation:none!important;opacity:1!important;transform:translate(0,0)}
   .paper-bird .wing{animation:none!important}
+  .ending-star{animation:none!important;opacity:.85!important}
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eaf1f7">
-  <meta name="app-version" content="2027.02-storybook-motion">
+  <meta name="app-version" content="2027.03-final-letter">
   <meta name="description" content="A little New Year story.">
   <title>A little something · 2027</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf1f7'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23d8899e'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
@@ -71,7 +71,7 @@
     .letter-top{display:flex;justify-content:space-between;gap:12px;color:#8c9ba7;font:10px "DM Mono",monospace;letter-spacing:.1em}
     .letter-top span:last-child{font-size:20px;color:#d895a5;flex-shrink:0}
     .letter-card h2{font-size:clamp(34px,7vw,43px);margin:37px 0 25px}
-    .letter-card p,.ending-card p{font-size:15px;line-height:1.95;color:#536b80;margin-top:15px;overflow-wrap:break-word}
+    .letter-card p,.ending-body p{font-size:15px;line-height:1.95;color:#536b80;margin-top:15px;overflow-wrap:break-word}
     .letter-card .signature{font:italic 24px "Playfair Display",serif;color:#527b9a;margin-top:30px}
     .signature span{color:#d995a5}
     .wish-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,5vw,7vw)}
@@ -113,12 +113,36 @@
     .next{background:var(--blue-dark);color:white;border:0;border-radius:40px;padding:14px 21px;min-height:48px;display:inline-flex;align-items:center;gap:17px;font-size:12px;letter-spacing:.04em;box-shadow:0 7px 17px rgba(47,88,122,.18);transition:transform .2s,box-shadow .2s}
     .next:hover{transform:translateY(-2px)}
     .next:active{transform:translateY(0)}
-    .ending-card h2{font-size:clamp(34px,5vw,57px);margin:20px 0 26px}
-    .ending-sign{margin-top:35px;font-size:13px;line-height:1.8;color:#72869a}
-    .ending-sign em{font:italic 33px "Playfair Display",serif;color:#527b9a}
-    .ending-sign span{color:#dc98a8;font-size:22px}
-    .sparkles{display:flex;justify-content:center;gap:clamp(36px,12vw,100px);color:#d5a7a0;font-size:26px;margin:0 auto 20px}
-    .sparkles span:nth-child(2){font-size:38px;color:#d3b879}
+    .ending-stage{padding:26px clamp(12px,3vw,28px) 34px}
+    .ending-stage:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,253,247,.62),rgba(231,170,184,.08) 55%,transparent 72%)}
+    .ending-card{width:100%;max-width:none;position:relative;z-index:1;padding:clamp(40px,6vw,58px) clamp(24px,5vw,58px) clamp(34px,5vw,52px);box-shadow:0 22px 62px rgba(47,77,104,.13),inset 0 0 0 1px rgba(255,255,255,.7)}
+    .ending-card:before{height:4px}
+    .ending-card:after{content:"";position:absolute;inset:12px;border:1px solid rgba(112,151,181,.13);pointer-events:none}
+    .ending-card .eyebrow{font-size:10px;line-height:1.6;color:#7b91a5;letter-spacing:.18em}
+    .ending-card h2{font-size:clamp(29px,4.2vw,46px);line-height:1.18;margin:18px 0 0;max-width:22ch}
+    .ending-card h2 em{color:#5c83a3}
+    .ending-rule{display:flex;align-items:center;gap:12px;color:#d8a56e;font-size:12px;margin:22px 0 8px}
+    .ending-rule:before,.ending-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(112,151,181,.3),transparent)}
+    .ending-body{max-width:56ch}
+    .ending-body p{margin-top:clamp(14px,2vw,18px)}
+    .ending-divider{height:1px;margin:clamp(24px,3.5vw,32px) 0 clamp(18px,2.5vw,22px);background:linear-gradient(90deg,rgba(215,159,174,.5),rgba(112,151,181,.22),transparent)}
+    .ending-close{font:italic clamp(21px,3vw,28px)/1.35 "Playfair Display",serif;color:#315d80;letter-spacing:-.012em;max-width:28ch}
+    .ending-sign{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+    .ending-sign .sign-cue{font-size:12px;line-height:1.6;color:#7b8fa1}
+    .ending-sign .sign-name{font:italic clamp(30px,4vw,40px)/1.1 "Playfair Display",serif;color:#527b9a;transform:rotate(-3deg);transform-origin:left center;display:inline-flex;align-items:baseline;gap:8px;margin-top:2px}
+    .ending-sign .sign-name span{color:#dc98a8;font-size:22px}
+    .ending-sign .sign-flourish{width:112px;height:10px;color:#d9b5bf;margin-top:-1px}
+    .ending-ack{position:absolute;right:clamp(18px,4vw,34px);bottom:clamp(16px,3vw,26px);font-size:14px;line-height:1;color:#d995a5;pointer-events:none}
+    .ending-clip,.ending-stamp,.ending-botanical,.ending-star{position:absolute;pointer-events:none;z-index:2}
+    .ending-clip{right:clamp(16px,5%,30px);top:2px;width:20px;height:40px;transform:rotate(6deg)}
+    .ending-clip svg,.ending-botanical svg{width:100%;height:100%;display:block}
+    .ending-stamp{top:0;left:clamp(10px,3%,22px);width:46px;padding:5px 4px;text-align:center;background:#f8f2e5;border:1px dashed #cbbba5;color:#6e8394;font:10px/1.2 "DM Mono",monospace;transform:rotate(7deg);box-shadow:0 3px 8px rgba(83,102,119,.08)}
+    .ending-stamp small{display:block;font-size:6px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;color:#9b8c7c}
+    .ending-botanical{left:clamp(6px,2%,16px);bottom:-8px;width:clamp(48px,8vw,68px);transform:rotate(-6deg)}
+    .ending-star{font-size:13px;color:#d8a56e}
+    .ending-star.es1{left:0;top:18%;color:#b8c9d9}
+    .ending-star.es2{right:0;top:42%;font-size:11px}
+    .ending-star.es3{left:2%;bottom:16%;font-size:11px;color:#c998a8}
     .restart{margin:24px auto 0;border:0;background:none;color:#65819a;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:11px;min-height:44px;padding:10px 8px;align-self:center}
     footer{margin-top:auto;min-height:55px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(57,91,122,.15);display:flex;justify-content:space-between;align-items:center;gap:16px;color:#8597a6;font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
     footer .made{display:flex;align-items:center;gap:7px}
@@ -143,7 +167,7 @@
       .star-doodle{right:34px;bottom:34px;font-size:30px}
       .letter-card{padding:28px 22px}
       .letter-card h2{margin-top:28px}
-      .letter-card p,.ending-card p{font-size:14px;line-height:1.9}
+      .letter-card p,.ending-body p{font-size:14px;line-height:1.9}
       .wish-layout{grid-template-columns:1fr;gap:28px}
       .wish-art{height:240px;width:min(100%,340px);margin:0 auto}
       .sun{width:150px;height:150px;top:32px;left:calc(50% - 75px)}
@@ -156,7 +180,13 @@
       .question-heart{font-size:42px;right:18px;top:10px}
       .arena{width:min(100%,360px);height:190px}
       .choice{padding:13px 20px}
-      .ending-card{padding:35px 24px}
+      .ending-stage{padding:24px 12px 28px}
+      .ending-card{padding:42px 22px 36px}
+      .ending-card h2{font-size:clamp(28px,7vw,36px)}
+      .ending-close{font-size:clamp(20px,5vw,24px)}
+      .ending-sign .sign-name{font-size:32px}
+      .ending-stamp{width:40px;padding:4px 3px}
+      .ending-botanical{width:44px;bottom:-6px}
       footer{min-height:48px}
       .date{font-size:9px}
     }
@@ -180,7 +210,8 @@
       .yes{left:30%}
       .no{left:72%}
       .question-foot{padding:0 8px}
-      .sparkles{gap:44px}
+      .ending-star.es1{top:16%}
+      .ending-star.es3{bottom:14%}
     }
     @media(max-width:360px){
       .site{--page-pad:16px}
@@ -190,7 +221,12 @@
       .intro .cat-badge{width:118px;height:118px}
       .intro .cat-illustration{width:104px;height:104px}
       .envelope{width:160px;height:104px}
-      .letter-card,.ending-card{padding:24px 18px}
+      .letter-card{padding:24px 18px}
+      .ending-stage{padding:22px 10px 26px}
+      .ending-card{padding:40px 18px 36px}
+      .ending-body p{font-size:14px;line-height:1.85}
+      .ending-stamp{width:36px;font-size:9px}
+      .ending-botanical{width:40px;bottom:-6px}
       .question-card{padding:40px 14px 28px}
       .arena{height:176px}
       .choice{padding:12px 16px;font-size:12px}
@@ -365,16 +401,42 @@
     <section class="page ending-scene" data-page="5" hidden>
       <div class="kicker">05 / THE LAST PAGE</div>
       <div class="ending-stage">
-        <span class="ending-deco d1" aria-hidden="true">✿</span>
-        <span class="ending-deco d2" aria-hidden="true">✧</span>
-        <span class="ending-deco d3" aria-hidden="true">✳</span>
-        <div class="sparkles" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
+        <span class="ending-star es1" aria-hidden="true">✧</span>
+        <span class="ending-star es2" aria-hidden="true">✳</span>
+        <span class="ending-star es3" aria-hidden="true">✧</span>
+        <span class="ending-clip" aria-hidden="true">
+          <svg viewBox="0 0 26 52" aria-hidden="true"><path d="M8 41 V13 a5 5 0 0 1 10 0 V37 a3 3 0 0 1 -6 0 V16" fill="none" stroke="#9eb0be" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="ending-stamp" aria-hidden="true">2027<small>for you</small></span>
+        <span class="ending-botanical" aria-hidden="true">
+          <svg viewBox="0 0 72 92" aria-hidden="true">
+            <path d="M10 88 Q24 62 38 36 Q47 19 52 8" fill="none" stroke="#8fa98f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 64 Q8 62 6 48 Q20 48 24 64 M28 54 Q45 53 49 40 Q34 39 28 54 M38 34 Q24 31 22 19 Q35 20 38 34 M43 24 Q57 23 60 12 Q47 12 43 24" fill="#b9cfb2" stroke="#8fa98f" stroke-width="1" stroke-linejoin="round"/>
+            <circle cx="52" cy="9" r="5" fill="#e7aab8"/><circle cx="52" cy="9" r="1.8" fill="#f6e3bb"/>
+            <circle cx="48" cy="20" r="3.2" fill="#f0c0cb"/><circle cx="48" cy="20" r="1.1" fill="#f6e3bb"/>
+          </svg>
+        </span>
         <article class="ending-card">
-          <p class="eyebrow" id="endingEyebrow">A LITTLE WISH, EITHER WAY</p>
-          <h2 id="endingTitle">Here's to a lovely new chapter.</h2>
-          <p id="endingText">Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.</p>
-          <p>Have a beautiful year ahead. Keep your spark.</p>
-          <div class="ending-sign">With a little warmth,<br><em>Yesu</em> <span>♡</span></div>
+          <p class="eyebrow" id="endingEyebrow">BEFORE THE YEAR TURNS THE PAGE</p>
+          <h2 id="endingTitle">One last page, <em>just for you.</em></h2>
+          <div class="ending-rule" aria-hidden="true"><span>✧</span></div>
+          <div class="ending-body" id="endingBody">
+            <p>Before this year quietly becomes a memory, I wanted to leave a little something here for you.</p>
+            <p>I hope the coming chapters bring you closer to the dreams you've been carrying. May your courage take you places you've only imagined, may your hard work find its way into beautiful opportunities, and may you never lose that little spark that makes you want to do something meaningful with your life. 🦋</p>
+            <p>I've noticed the determination you put into your studies, the discipline with which you pursue your goals, and the kindness you carry along the way. I hope you get to see yourself through those little moments when everything you've worked for begins to bloom. 🌱</p>
+            <p>And beyond all the achievements and milestones, I hope you have plenty of reasons to laugh, days that feel lighter, people who make you feel at home, and memories you'll want to keep forever. 🌷</p>
+            <p>To you and your family, wishing a year filled with good health, peace, warmth, and happiness. 🏡</p>
+            <p>Here's to a year of new beginnings, wonderful possibilities, and moments worth remembering.</p>
+            <p>Some pages are worth keeping, even after the year is over. I suppose this is my little way of making sure this one finds its place among them. ✨</p>
+          </div>
+          <div class="ending-divider" aria-hidden="true"></div>
+          <p class="ending-close">Have a beautiful year ahead.</p>
+          <div class="ending-sign">
+            <span class="sign-cue">With a little warmth,</span>
+            <span class="sign-name">Yesu <span>♡</span></span>
+            <svg class="sign-flourish" viewBox="0 0 112 10" aria-hidden="true"><path d="M2 6 Q28 1 54 5 Q82 9 110 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <span class="ending-ack" id="endingAck" aria-hidden="true"></span>
         </article>
       </div>
       <button class="restart" id="restart">← Read it again</button>
