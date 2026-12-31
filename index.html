@@ -1,14 +1,595 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#dce8f4" />
-    <meta name="description" content="A little New Year story for Amirdha." />
-    <title>A Little Something for Amirdha</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf1f7">
+  <meta name="description" content="A little New Year story for Amirdha.">
+  <title>A little something for Amirdha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:"DM Sans",sans-serif;color:#263d59;background:#eaf1f7;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#263d59;--blue:#477ba2;--blue-dark:#315d80;--paper:#fffdf7;--pink:#e7aab8}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-width:320px;min-height:100%;background:#eaf1f7}
+    body{min-height:100vh}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #d48e9f;outline-offset:4px}
+    .site{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;padding:0 clamp(20px,6vw,84px);display:flex;flex-direction:column;background-color:#eaf1f7;background-image:linear-gradient(90deg,rgba(93,139,178,.105) 50%,transparent 50%),linear-gradient(rgba(93,139,178,.105) 50%,transparent 50%);background-size:44px 44px}
+    #world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.66}
+    .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    header,.progress,.page,footer{position:relative;z-index:1}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(57,91,122,.15);font:10px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#66809a}
+    .brand span{color:#d8899e;font-size:18px;vertical-align:-2px;margin-left:5px}
+    .date{opacity:.75}
+    .progress{display:flex;justify-content:center;gap:7px;padding:23px 0 5px}
+    .progress i{width:5px;height:5px;border-radius:9px;background:#b7c7d5;transition:all .3s}
+    .progress i.active{width:19px;background:#5d86a9}
+    .page{width:min(100%,1000px);margin:0 auto;min-height:calc(100vh - 150px);padding:48px 0 30px;display:none;flex-direction:column;justify-content:center;animation:arrive .45s ease both}
+    .page.active{display:flex}
+    @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow,.kicker{font:10px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7790a4}
+    .kicker{margin-bottom:23px}
+    h1,h2{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.035em;margin:0;color:var(--ink)}
+    h1{font-size:clamp(58px,10vw,112px);line-height:1.03}
+    h1 em,h2 em{color:#5c83a3;font-weight:500}
+    h2{font-size:clamp(34px,5.2vw,58px);line-height:1.08}
+    p{margin:0}
+    .lede{font-size:17px;line-height:1.8;color:#62788d;margin-top:23px}
+    .intro{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw}
+    .intro-copy{padding:22px 0 50px}
+    .intro-copy .eyebrow{margin-bottom:23px}
+    .art{height:390px;position:relative;background:rgba(255,253,247,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 55px rgba(61,91,119,.11);transform:rotate(1.5deg);display:grid;place-items:center}
+    .tape{position:absolute;width:94px;height:25px;background:rgba(232,169,183,.62);top:-11px}
+    .tape.one{left:35px;transform:rotate(-12deg)}
+    .tape.two{right:38px;top:auto;bottom:-10px;transform:rotate(9deg);background:rgba(247,223,163,.75)}
+    .cat{font-size:53px;background:#e1edf7;border-radius:50%;width:165px;height:165px;display:grid;place-items:center;color:#547d9d;box-shadow:inset 0 0 0 1px rgba(74,112,145,.1)}
+    .heart-doodle{position:absolute;top:34px;right:46px;font-size:54px;color:#d98c9e;transform:rotate(13deg)}
+    .caption{position:absolute;bottom:35px;left:38px;font:italic 16px "Playfair Display",serif;color:#6688a5}
+    .star-doodle{position:absolute;right:50px;bottom:50px;color:#dfad72;font-size:34px}
+    .open{border:0;background:none;margin-top:42px;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:15px;color:var(--blue-dark)}
+    .envelope{width:174px;height:112px;background:#fffaf0;border:1px solid #d6cbb8;position:relative;display:block;box-shadow:0 9px 20px rgba(53,77,98,.1);transition:transform .3s}
+    .open:hover .envelope{transform:translateY(-5px) rotate(-2deg)}
+    .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.4%,#d8cdbb 50%,transparent 50.7%),linear-gradient(-33deg,transparent 49.4%,#d8cdbb 50%,transparent 50.7%)}
+    .flap{position:absolute;inset:0;background:#f7f0e4;clip-path:polygon(0 0,100% 0,50% 63%);border-bottom:1px solid #d8cdbb;z-index:1;transform-origin:top;transition:transform .55s}
+    .open.opened .flap{transform:rotateX(180deg)}
+    .seal{position:absolute;z-index:2;left:calc(50% - 13px);top:48px;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;background:#d98b82;color:white;font:italic 16px "Playfair Display",serif}
+    .open-label{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.04em}
+    .letter-card,.ending-card{width:min(100%,650px);margin:0 auto;background:var(--paper);padding:clamp(28px,5vw,58px);box-shadow:0 20px 60px rgba(47,77,104,.12);border:1px solid rgba(255,255,255,.85);position:relative}
+    .letter-card:before,.ending-card:before{content:"";height:7px;background:#e7aab8;position:absolute;top:0;left:0;right:0}
+    .letter-top{display:flex;justify-content:space-between;color:#8c9ba7;font:10px "DM Mono",monospace;letter-spacing:.1em}
+    .letter-top span:last-child{font-size:20px;color:#d895a5}
+    .letter-card h2{font-size:43px;margin:37px 0 25px}
+    .letter-card p,.ending-card p{font-size:15px;line-height:1.95;color:#536b80;margin-top:15px}
+    .letter-card .signature{font:italic 24px "Playfair Display",serif;color:#527b9a;margin-top:30px}
+    .signature span{color:#d995a5}
+    .wish-layout{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:7vw}
+    .wish-art{height:370px;position:relative;background:#c9e1f0;overflow:hidden;border-radius:48% 48% 4px 4px / 35% 35% 4px 4px}
+    .sun{position:absolute;width:220px;height:220px;border-radius:50%;background:#f6e3bb;top:58px;left:calc(50% - 110px)}
+    .flower{position:absolute;color:#d98e9f;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+    .flower.a{font-size:88px;left:23px;bottom:35px}
+    .flower.b{font-size:64px;right:26px;top:37px;color:#f5f1df}
+    .little-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);background:#fffaf0;padding:18px 25px;font:italic 25px/1.2 "Playfair Display",serif;text-align:center;color:#5e809e;box-shadow:0 9px 22px #6c91a733}
+    .stamp{position:absolute;bottom:25px;right:20px;background:#f8f4e9;padding:12px 15px;text-align:center;font:20px "DM Mono",monospace;color:#53718d;transform:rotate(7deg)}
+    .stamp small{font-size:7px;text-transform:uppercase;letter-spacing:.08em}
+    .wish-copy .eyebrow{margin-bottom:18px}
+    .wish-copy p:not(.eyebrow){font-size:14px;line-height:1.9;color:#61778a;margin:20px 0}
+    .music-card{background:rgba(255,253,247,.88);padding:clamp(25px,5vw,58px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:6vw;box-shadow:0 18px 50px rgba(58,90,118,.1);border:1px solid white}
+    .record-wrap{aspect-ratio:1;max-width:285px;width:100%;margin:auto;position:relative;display:grid;place-items:center}
+    .record{width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,#252f39 0 2px,#38444d 3px 4px,#1c2730 5px 7px);display:grid;place-items:center;box-shadow:0 16px 25px rgba(30,46,58,.2)}
+    .record.spinning{animation:spin 5s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .record-label{width:32%;height:32%;border-radius:50%;background:#e9b6a0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4e6375;font-size:9px;gap:3px}
+    .record-label b{font-size:20px;font-weight:400}
+    .record-spark{position:absolute;right:-6px;top:4px;font-size:38px;color:#dda9a8}
+    .music-copy h2{font-size:clamp(32px,4.4vw,49px)}
+    .music-copy p:not(.eyebrow){font-size:14px;line-height:1.85;color:#647a8c;margin-top:18px}
+    .play{margin-top:18px;border:1px solid #aac0d0;background:#eef4f7;color:#385f7e;border-radius:40px;padding:12px 17px;display:inline-flex;align-items:center;gap:12px;font-size:12px}
+    .music-note{font:10px "DM Mono",monospace!important;color:#8a9aa7!important;margin-top:16px!important}
+    .question-card{width:min(100%,760px);margin:auto;background:#fffdf7;padding:clamp(35px,6vw,72px) 28px;text-align:center;position:relative;box-shadow:0 20px 60px rgba(47,77,104,.12);border:1px solid white}
+    .question-card h2{max-width:590px;margin:18px auto;font-size:clamp(38px,6vw,65px)}
+    .question-sub{font-size:14px;color:#728596;margin-top:12px}
+    .question-heart{position:absolute;right:28px;top:10px;color:#e6a8b6;font-size:52px;transform:rotate(14deg)}
+    .arena{position:relative;width:min(100%,540px);height:210px;margin:20px auto 0;touch-action:pan-y;isolation:isolate}
+    .choice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:40px;padding:15px 27px;font-size:13px;white-space:nowrap}
+    .yes{left:28%;background:#477ba2;color:#fff;box-shadow:0 7px 17px #477ba233}
+    .yes:hover{box-shadow:0 10px 22px #477ba244}
+    .no{left:72%;background:#eff2f3;color:#607284;z-index:2;box-shadow:0 4px 12px rgba(72,96,116,.08);transition:left .13s cubic-bezier(.17,.67,.25,1.2),top .13s cubic-bezier(.17,.67,.25,1.2);will-change:left,top;user-select:none;-webkit-user-select:none}
+    .no.settled{transition:background .2s,box-shadow .2s}
+    .question-foot{font:10px "DM Mono",monospace;color:#a1acb4}
+    .scene-footer{display:flex;justify-content:center;margin-top:33px}
+    .next{background:var(--blue-dark);color:white;border:0;border-radius:40px;padding:14px 21px;display:inline-flex;align-items:center;gap:17px;font-size:12px;letter-spacing:.04em;box-shadow:0 7px 17px rgba(47,88,122,.18);transition:transform .2s}
+    .next:hover{transform:translateY(-2px)}
+    .ending-card h2{font-size:clamp(38px,5vw,57px);margin:20px 0 26px}
+    .ending-sign{margin-top:35px;font-size:13px;line-height:1.8;color:#72869a}
+    .ending-sign em{font:italic 33px "Playfair Display",serif;color:#527b9a}
+    .ending-sign span{color:#dc98a8;font-size:22px}
+    .sparkles{display:flex;gap:100px;color:#d5a7a0;font-size:26px;margin:0 auto 20px}
+    .sparkles span:nth-child(2){font-size:38px;color:#d3b879}
+    .restart{margin:24px auto 0;border:0;background:none;color:#65819a;display:flex;align-items:center;gap:8px;font-size:11px}
+    footer{margin-top:auto;height:55px;border-top:1px solid rgba(57,91,122,.15);display:flex;justify-content:space-between;align-items:center;color:#8597a6;font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+    footer .made{display:flex;align-items:center;gap:7px}
+    footer .made span{color:#d58fa0;font-size:15px}
+    @media(max-width:700px){
+      .site{padding:0 20px;background-size:34px 34px}
+      header{height:62px}
+      .page{min-height:calc(100svh - 135px);padding:34px 0 26px}
+      .intro{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+      .intro-copy{padding:14px 0 0}
+      .art{height:235px;width:92%;align-self:center}
+      .cat{width:115px;height:115px;font-size:37px}
+      .heart-doodle{font-size:40px}
+      .letter-card{padding:28px 24px}
+      .letter-card h2{font-size:36px;margin-top:28px}
+      .letter-card p,.ending-card p{font-size:14px}
+      .wish-layout{grid-template-columns:1fr;gap:28px}
+      .wish-art{height:220px;width:80%;margin:0 auto}
+      .sun{width:150px;height:150px;top:28px;left:calc(50% - 75px)}
+      .little-note{font-size:19px;padding:13px 18px}
+      .flower.a{font-size:57px}
+      .flower.b{font-size:44px}
+      .wish-copy h2{font-size:39px}
+      .music-card{grid-template-columns:1fr;gap:28px;padding:27px 23px}
+      .record-wrap{max-width:190px}
+      .music-copy h2{font-size:37px}
+      .question-card{padding:48px 18px}
+      .question-card h2{font-size:39px}
+      .arena{width:min(100%,360px);height:180px}
+      .choice{padding:13px 20px}
+      .ending-card{padding:35px 25px}
+      .sparkles{gap:65px}
+      footer{height:48px}
+      .date{font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="site">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <header>
+      <span class="brand">a small note <span>✳</span></span>
+      <span class="date">31 · 12 · 26</span>
+    </header>
+    <nav class="progress" aria-label="Story progress">
+      <i class="active"></i><i></i><i></i><i></i><i></i><i></i>
+    </nav>
+
+    <section class="page active intro" data-page="0">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE NEW YEAR SURPRISE</p>
+        <h1>For <em>Amirdha.</em></h1>
+        <p class="lede">A tiny pause before the calendar turns.<br>Something I wanted you to have.</p>
+        <button class="open" id="openLetter" aria-label="Open the little note">
+          <span class="envelope"><span class="flap"></span><span class="seal">a</span></span>
+          <span class="open-label">Open the little note <span>→</span></span>
+        </button>
+      </div>
+      <div class="art" aria-hidden="true">
+        <span class="tape one"></span><span class="tape two"></span>
+        <span class="heart-doodle">♡</span>
+        <span class="cat">૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+        <span class="caption">a page for the new year</span>
+        <span class="star-doodle">✳</span>
+      </div>
+    </section>
+
+    <section class="page" data-page="1">
+      <div class="kicker">01 / A NOTE TO YOU</div>
+      <article class="letter-card">
+        <div class="letter-top"><span>31 December, 2026</span><span>✳</span></div>
+        <h2>Dear Amirdha,</h2>
+        <p>Well, the year is almost at its last page. Before it slips away, I wanted to leave you a little note rather than another copy-paste New Year greeting.</p>
+        <p>I'm glad our paths crossed this year. Some conversations have a way of making an ordinary day feel a bit less ordinary, and I have enjoyed the little moments we've shared.</p>
+        <p class="signature">— Yesu <span>♡</span></p>
+      </article>
+      <div class="scene-footer"><button class="next" data-next>There's more <span>→</span></button></div>
+    </section>
+
+    <section class="page" data-page="2">
+      <div class="kicker">02 / WISHING YOU WELL</div>
+      <div class="wish-layout">
+        <div class="wish-art" aria-hidden="true">
+          <div class="sun"></div><span class="flower a">✿</span><span class="flower b">✽</span>
+          <div class="little-note">keep<br>your<br>sparkle</div>
+          <div class="stamp">2027<br><small>new beginnings</small></div>
+        </div>
+        <div class="wish-copy">
+          <p class="eyebrow">A FEW THINGS FOR YOUR YEAR</p>
+          <h2>May the next chapter be <em>kind.</em></h2>
+          <p>I hope 2027 brings you the kind of happiness that shows up in unexpected places, the courage to handle the difficult days, and opportunities that make you proud of yourself.</p>
+          <p>May you get closer to the things you've been quietly working towards, meet people who bring out the best in you, and collect small moments worth keeping.</p>
+          <p>And most importantly, I hope you keep being your wonderfully individual self.</p>
+        </div>
+      </div>
+      <div class="scene-footer"><button class="next" data-next>One little interlude <span>→</span></button></div>
+    </section>
+
+    <section class="page" data-page="3">
+      <div class="kicker">03 / A SONG FOR THE MOMENT</div>
+      <div class="music-card">
+        <div class="record-wrap">
+          <div class="record" id="record"><div class="record-label"><span>for ami</span><b>♫</b></div></div>
+          <div class="record-spark">✳</div>
+        </div>
+        <div class="music-copy">
+          <p class="eyebrow">A SMALL SOUNDTRACK</p>
+          <h2>Some moments need a <em>soundtrack.</em></h2>
+          <p>I thought I'd leave a song here too. No big explanation. Just press play, take a tiny pause, and enjoy the moment.</p>
+          <button class="play" id="musicToggle"><span id="playIcon">▶</span><span id="playLabel">Play the song</span><span>♫</span></button>
+          <p class="music-note" id="musicStatus">Add your chosen audio file at music/your-song.mp3.</p>
+        </div>
+      </div>
+      <div class="scene-footer"><button class="next" data-next>Back to the story <span>→</span></button></div>
+      <audio id="song" src="music/your-song.mp3" loop preload="none"></audio>
+    </section>
+
+    <section class="page" data-page="4">
+      <div class="kicker">04 / BEFORE YOU GO</div>
+      <div class="question-card">
+        <span class="question-heart">♡</span>
+        <p class="eyebrow">ONE LITTLE QUESTION</p>
+        <h2>Shall we make a few more memories in 2027?</h2>
+        <p class="question-sub">More random conversations, small laughs, and stories to swap?</p>
+        <div class="arena" id="arena">
+          <button class="choice yes" id="yesButton">Yes, let's ✳</button>
+          <button class="choice no" id="noButton">Not sure</button>
+        </div>
+        <span class="question-foot" id="questionFoot">No pressure, promise.</span>
+      </div>
+    </section>
+
+    <section class="page" data-page="5">
+      <div class="kicker">05 / THE LAST PAGE</div>
+      <div class="sparkles" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
+      <article class="ending-card">
+        <p class="eyebrow" id="endingEyebrow">A LITTLE WISH, EITHER WAY</p>
+        <h2 id="endingTitle">Here's to a lovely new chapter.</h2>
+        <p id="endingText">Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.</p>
+        <p>Have a beautiful year ahead, Amirdha. Keep your spark.</p>
+        <div class="ending-sign">With a little warmth,<br><em>Yesu</em> <span>♡</span></div>
+      </article>
+      <button class="restart" id="restart">← Read it again</button>
+    </section>
+
+    <footer>
+      <span class="made">made with a little thought <span>♡</span></span>
+      <span id="pageCount">01 / 06</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const pages = [...document.querySelectorAll(".page")];
+      const dots = [...document.querySelectorAll(".progress i")];
+      const pageCount = document.getElementById("pageCount");
+      let currentPage = 0;
+
+      function showPage(index) {
+        currentPage = Math.max(0, Math.min(pages.length - 1, index));
+        pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+        dots.forEach((dot, i) => dot.classList.toggle("active", i <= currentPage));
+        pageCount.textContent = String(currentPage + 1).padStart(2, "0") + " / 06";
+        window.scrollTo({top: 0, behavior: "smooth"});
+      }
+
+      document.getElementById("openLetter").addEventListener("click", (event) => {
+        event.currentTarget.classList.add("opened");
+        window.setTimeout(() => showPage(1), 240);
+      });
+      document.querySelectorAll("[data-next]").forEach(button => {
+        button.addEventListener("click", () => showPage(currentPage + 1));
+      });
+
+      const audio = document.getElementById("song");
+      const record = document.getElementById("record");
+      const musicToggle = document.getElementById("musicToggle");
+      const playIcon = document.getElementById("playIcon");
+      const playLabel = document.getElementById("playLabel");
+      const musicStatus = document.getElementById("musicStatus");
+
+      musicToggle.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            record.classList.add("spinning");
+            playIcon.textContent = "Ⅱ";
+            playLabel.textContent = "Pause the song";
+            musicStatus.textContent = "Let it play while you read, if you like.";
+          } catch {
+            musicStatus.textContent = "Add music/your-song.mp3 to the project to enable playback.";
+          }
+        } else {
+          audio.pause();
+          record.classList.remove("spinning");
+          playIcon.textContent = "▶";
+          playLabel.textContent = "Play the song";
+        }
+      });
+
+      audio.addEventListener("ended", () => {
+        record.classList.remove("spinning");
+        playIcon.textContent = "▶";
+        playLabel.textContent = "Play the song";
+      });
+
+      const arena = document.getElementById("arena");
+      const noButton = document.getElementById("noButton");
+      const yesButton = document.getElementById("yesButton");
+      const questionFoot = document.getElementById("questionFoot");
+      const endingEyebrow = document.getElementById("endingEyebrow");
+      const endingTitle = document.getElementById("endingTitle");
+      const endingText = document.getElementById("endingText");
+      const maxEscapes = 8;
+      let escapeCount = 0;
+      let touchCount = 0;
+      let lastEscape = 0;
+      let noIsSettled = false;
+
+      function escapeNo(pointerX, pointerY, force = false) {
+        if (noIsSettled) return;
+        const now = performance.now();
+        if (!force && now - lastEscape < 100) return;
+
+        const arenaRect = arena.getBoundingClientRect();
+        const noRect = noButton.getBoundingClientRect();
+        const yesRect = yesButton.getBoundingClientRect();
+
+        const pointer = {
+          x: pointerX - arenaRect.left,
+          y: pointerY - arenaRect.top
+        };
+        const current = {
+          x: noRect.left - arenaRect.left + noRect.width / 2,
+          y: noRect.top - arenaRect.top + noRect.height / 2
+        };
+
+        if (!force && Math.hypot(pointer.x - current.x, pointer.y - current.y) > 160) return;
+
+        const halfW = noRect.width / 2;
+        const halfH = noRect.height / 2;
+        const bounds = {
+          minX: halfW + 8,
+          maxX: arenaRect.width - halfW - 8,
+          minY: halfH + 8,
+          maxY: arenaRect.height - halfH - 8
+        };
+        const yes = {
+          x: yesRect.left - arenaRect.left + yesRect.width / 2,
+          y: yesRect.top - arenaRect.top + yesRect.height / 2,
+          halfW: yesRect.width / 2,
+          halfH: yesRect.height / 2
+        };
+
+        const candidates = [];
+        for (let i = 0; i < 90; i++) {
+          candidates.push({
+            x: bounds.minX + Math.random() * Math.max(1, bounds.maxX - bounds.minX),
+            y: bounds.minY + Math.random() * Math.max(1, bounds.maxY - bounds.minY)
+          });
+        }
+
+        const safe = candidates.filter(point => {
+          const clearOfYes =
+            Math.abs(point.x - yes.x) > halfW + yes.halfW + 16 ||
+            Math.abs(point.y - yes.y) > halfH + yes.halfH + 16;
+          const movedAway = Math.hypot(point.x - current.x, point.y - current.y) > 100;
+          return clearOfYes && movedAway;
+        });
+        const pool = safe.length ? safe : candidates;
+
+        let destination = pool[0];
+        let bestScore = -Infinity;
+        pool.forEach(point => {
+          const distanceFromPointer = Math.hypot(point.x - pointer.x, point.y - pointer.y);
+          const distanceFromCurrent = Math.hypot(point.x - current.x, point.y - current.y);
+          const score = distanceFromPointer * 1.6 + distanceFromCurrent * .55 + Math.random() * 28;
+          if (score > bestScore) {
+            bestScore = score;
+            destination = point;
+          }
+        });
+
+        lastEscape = now;
+        escapeCount++;
+        noButton.style.left = (destination.x / arenaRect.width * 100) + "%";
+        noButton.style.top = (destination.y / arenaRect.height * 100) + "%";
+
+        if (escapeCount >= maxEscapes) {
+          noIsSettled = true;
+          noButton.classList.add("settled");
+          questionFoot.textContent = "Okay, you caught me. You can choose either one. ♡";
+        }
+      }
+
+      arena.addEventListener("pointermove", event => {
+        if (event.pointerType === "mouse") escapeNo(event.clientX, event.clientY);
+      });
+
+      noButton.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") escapeNo(event.clientX, event.clientY, true);
+      });
+
+      noButton.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch" || event.pointerType === "pen") {
+          if (touchCount < 2 && !noIsSettled) {
+            event.preventDefault();
+            touchCount++;
+            escapeNo(event.clientX, event.clientY, true);
+          }
+        }
+      });
+
+      noButton.addEventListener("click", event => {
+        if (event.detail !== 0 && performance.now() - lastEscape < 500 && !noIsSettled) {
+          event.preventDefault();
+          return;
+        }
+        endingEyebrow.textContent = "A LITTLE WISH, EITHER WAY";
+        endingTitle.textContent = "Here's to a lovely new chapter.";
+        endingText.textContent = "Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.";
+        showPage(5);
+      });
+
+      yesButton.addEventListener("click", () => {
+        endingEyebrow.textContent = "THAT MAKES ME SMILE";
+        endingTitle.textContent = "Here's to a few more chapters.";
+        endingText.textContent = "I'd like that. Here's to more random conversations, unexpected laughs, and getting to know each other a little better along the way.";
+        showPage(5);
+      });
+
+      document.getElementById("restart").addEventListener("click", () => {
+        escapeCount = 0;
+        touchCount = 0;
+        lastEscape = 0;
+        noIsSettled = false;
+        noButton.style.left = "";
+        noButton.style.top = "";
+        noButton.classList.remove("settled");
+        questionFoot.textContent = "No pressure, promise.";
+        showPage(0);
+      });
+
+      // The page remains usable if WebGL is unavailable or the CDN cannot be reached.
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion) {
+        import("https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js")
+          .then(({Scene,PerspectiveCamera,WebGLRenderer,Mesh,MeshBasicMaterial,Shape,ShapeGeometry,PlaneGeometry,SphereGeometry,TorusGeometry,DoubleSide,Color}) => {
+            const canvas = document.getElementById("world");
+            let renderer;
+            try {
+              renderer = new WebGLRenderer({canvas, alpha:true, antialias:window.innerWidth > 700, powerPreference:"low-power"});
+            } catch {
+              return;
+            }
+
+            const scene = new Scene();
+            const camera = new PerspectiveCamera(48, window.innerWidth / window.innerHeight, .1, 80);
+            camera.position.z = 19;
+
+            const makeStar = () => {
+              const shape = new Shape();
+              for (let i = 0; i < 10; i++) {
+                const angle = Math.PI / 2 + i * Math.PI / 5;
+                const radius = i % 2 === 0 ? .55 : .23;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                if (i === 0) shape.moveTo(x,y); else shape.lineTo(x,y);
+              }
+              shape.closePath();
+              return new ShapeGeometry(shape);
+            };
+
+            const starGeo = makeStar();
+            const paperGeo = new PlaneGeometry(.42,.26);
+            const beadGeo = new SphereGeometry(.055,8,8);
+            const heartShape = new Shape();
+            heartShape.moveTo(0,.28);
+            heartShape.bezierCurveTo(-.52,.72,-.78,.02,0,-.48);
+            heartShape.bezierCurveTo(.78,.02,.52,.72,0,.28);
+            const heartGeo = new ShapeGeometry(heartShape);
+            const palette = [0x7fa5c4,0xe2a5b3,0xe4c58e,0xf5eee0];
+            const objects = [];
+            const total = window.innerWidth < 700 ? 20 : 34;
+
+            for (let i = 0; i < total; i++) {
+              const type = i % 8 === 0 ? "heart" : i % 5 === 0 ? "star" : i % 4 === 0 ? "bead" : "paper";
+              const geometry = type === "heart" ? heartGeo : type === "star" ? starGeo : type === "bead" ? beadGeo : paperGeo;
+              const material = new MeshBasicMaterial({color:palette[i % palette.length],transparent:true,opacity:.44,side:DoubleSide,depthWrite:false});
+              const mesh = new Mesh(geometry,material);
+              const scale = type === "bead" ? .8 + Math.random() : .28 + Math.random() * .35;
+              mesh.scale.setScalar(scale);
+              mesh.position.set((Math.random()-.5)*18,(Math.random()-.5)*13,(Math.random()-.5)*4);
+              mesh.rotation.z = Math.random()*Math.PI;
+              scene.add(mesh);
+              objects.push({mesh,speed:.22+Math.random()*.28,sway:.12+Math.random()*.22,phase:Math.random()*6.28,spin:(Math.random()-.5)*.3,baseX:mesh.position.x});
+            }
+
+            const halos = [];
+            for (let i=0;i<3;i++) {
+              const material = new MeshBasicMaterial({color:palette[i],transparent:true,opacity:.14,side:DoubleSide});
+              const ring = new Mesh(new TorusGeometry(.5,.012,6,64),material);
+              ring.position.set(i===1?7:-7,i===2?-4:4,-2);
+              ring.scale.setScalar(i===1?1.25:.9);
+              scene.add(ring);
+              halos.push(ring);
+            }
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            const pointer = {x:0,y:0};
+            const target = {x:0,y:0};
+            const onPointer = event => {
+              target.x = (event.clientX / width - .5) * 1.2;
+              target.y = -(event.clientY / height - .5) * .7;
+            };
+            window.addEventListener("pointermove",onPointer,{passive:true});
+
+            const resize = () => {
+              width = window.innerWidth;
+              height = window.innerHeight;
+              camera.aspect = width / height;
+              camera.updateProjectionMatrix();
+              renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,width<700?1.15:1.5));
+              renderer.setSize(width,height,false);
+            };
+            resize();
+            window.addEventListener("resize",resize,{passive:true});
+
+            let frame = 0;
+            let previous = 0;
+            let elapsed = 0;
+            let visible = !document.hidden;
+
+            const draw = time => {
+              if (!visible) return;
+              const delta = Math.min((time-previous)/1000||0,.04);
+              previous = time;
+              elapsed += delta;
+              objects.forEach((item,index) => {
+                item.mesh.position.y += item.speed * delta;
+                if (item.mesh.position.y > 7.5) {
+                  item.mesh.position.y = -7.5;
+                  item.mesh.position.x = (Math.random()-.5)*18;
+                  item.baseX = item.mesh.position.x;
+                }
+                item.mesh.position.x = item.baseX + Math.sin(elapsed*.5+item.phase)*item.sway;
+                item.mesh.rotation.z += item.spin*delta;
+                item.mesh.rotation.x = Math.sin(elapsed*.25+index)*.08;
+              });
+              halos.forEach((ring,index) => { ring.rotation.z += delta*(index%2?-.08:.06); });
+              pointer.x += (target.x-pointer.x)*.025;
+              pointer.y += (target.y-pointer.y)*.025;
+              camera.position.x = pointer.x;
+              camera.position.y = pointer.y;
+              camera.lookAt(0,0,0);
+              renderer.render(scene,camera);
+              frame = requestAnimationFrame(draw);
+            };
+
+            const visibility = () => {
+              visible = !document.hidden;
+              cancelAnimationFrame(frame);
+              if (visible) { previous = performance.now(); frame = requestAnimationFrame(draw); }
+            };
+            document.addEventListener("visibilitychange",visibility);
+            frame = requestAnimationFrame(draw);
+
+            window.addEventListener("pagehide",() => {
+              cancelAnimationFrame(frame);
+              window.removeEventListener("pointermove",onPointer);
+              window.removeEventListener("resize",resize);
+              document.removeEventListener("visibilitychange",visibility);
+              renderer.dispose();
+            },{once:true});
+          })
+          .catch(() => {
+            // CSS scrapbook still works without WebGL or network access.
+          });
+      }
+    })();
+  </script>
+</body>
 </html>
