@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowDown, ArrowLeft, ArrowRight, Disc3, Headphones, Heart, Music2, Pause, Play, Sparkles, Stars, Volume2, VolumeX } from "lucide-react";
 import "./styles.css";
+import ThreeBackdrop from "./ThreeBackdrop.jsx";
 
 const scenes = ["intro", "letter", "wishes", "music", "question", "ending"];
 
@@ -75,6 +76,7 @@ function App() {
 
   return (
     <main className="site-shell">
+      <ThreeBackdrop scene={scene} />
       <audio ref={audioRef} src="/music/your-song.mp3" loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <div className="paper-grain" />
       <header className="topbar">
