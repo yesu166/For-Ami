@@ -68,6 +68,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
     const paperGeometry = new THREE.PlaneGeometry(1, 0.62);
     const beadGeometry = new THREE.SphereGeometry(0.055, 8, 8);
     const objects = [];
+    let worldHalfWidth = 5 * (window.innerWidth / window.innerHeight);
     const particleCount = smallScreen ? 18 : 32;
 
     for (let i = 0; i < particleCount; i++) {
@@ -77,7 +78,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
       const mesh = new THREE.Mesh(geometry, material);
       const scale = kind === "bead" ? 0.7 + Math.random() * 1.2 : 0.12 + Math.random() * (kind === "paper" ? 0.2 : 0.16);
       mesh.scale.setScalar(scale);
-      mesh.position.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 9, (Math.random() - 0.5) * 2.6);
+      mesh.position.set((Math.random() - 0.5) * worldHalfWidth * 1.65, (Math.random() - 0.5) * 9, (Math.random() - 0.5) * 2.6);
       mesh.rotation.set(Math.random() * 1.5, Math.random() * 1.5, Math.random() * Math.PI);
       world.add(mesh);
       objects.push({
@@ -117,6 +118,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
       const width = window.innerWidth;
       const height = window.innerHeight;
       const aspect = width / height;
+      worldHalfWidth = 5 * aspect;
       camera.left = -5 * aspect;
       camera.right = 5 * aspect;
       camera.top = 5;
@@ -126,6 +128,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
       renderer.setSize(width, height, false);
     };
     resize();
+    window.addEventListener("resize", resize, { passive: true });
 
     let frame = 0;
     let lastTime = 0;
@@ -144,7 +147,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
         mesh.position.y += item.speed * delta * movement;
         if (mesh.position.y > 5.5) {
           mesh.position.y = -5.5;
-          mesh.position.x = (Math.random() - 0.5) * 10;
+          mesh.position.x = (Math.random() - 0.5) * worldHalfWidth * 1.65;
           item.anchorX = mesh.position.x;
         }
         mesh.position.x = item.anchorX + Math.sin(elapsed * 0.55 + item.phase) * item.sway;
@@ -187,6 +190,7 @@ export default function ThreeBackdrop({ scene = 0 }) {
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       objects.length = 0;
       starGeometry.dispose();
