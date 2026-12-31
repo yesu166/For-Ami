@@ -11,11 +11,14 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [choice, setChoice] = useState("");
   const [noMoves, setNoMoves] = useState(0);
-  const [noOffset, setNoOffset] = useState({ x: 0, y: 0 });
+  const [noPosition, setNoPosition] = useState(null);
   const [musicReady, setMusicReady] = useState(false);
   const audioRef = useRef(null);
   const noRef = useRef(null);
-  const questionRef = useRef(null);
+  const yesRef = useRef(null);
+  const buttonStageRef = useRef(null);
+  const lastDodgeAtRef = useRef(0);
+  const touchDodgesRef = useRef(0);
 
   useEffect(() => {
     document.title = "A Little Something for Amirdha";
@@ -43,21 +46,90 @@ function App() {
     }
   };
 
-  const dodgeNo = (event) => {
-    if (noMoves >= 3 || !questionRef.current || !noRef.current) return;
-    const card = questionRef.current.getBoundingClientRect();
-    const button = noRef.current.getBoundingClientRect();
-    const maxX = Math.max(0, (card.width - button.width) / 2 - 12);
-    const maxY = 72;
-    const candidates = [
-      { x: -maxX, y: -maxY / 2 },
-      { x: maxX, y: maxY / 2 },
-      { x: maxX * 0.65, y: -maxY },
-      { x: -maxX * 0.5, y: maxY }
-    ];
-    const next = candidates[(noMoves + Math.floor(Math.random() * candidates.length)) % candidates.length];
-    setNoOffset(next);
-    setNoMoves((n) => n + 1);
+  const dodgeNo = (clientX, clientY, force = false) => {
+    const stage = buttonStageRef.current;
+    const button = noRef.current;
+    if (!stage || !button) return false;
+
+    const now = performance.now();
+    if (!force && now - lastDodgeAtRef.current < 230) return false;
+
+    const stageRect = stage.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    const pointerX = clientX - stageRect.left;
+    const pointerY = clientY - stageRect.top;
+    const buttonCenterX = buttonRect.left - stageRect.left + buttonRect.width / 2;
+    const buttonCenterY = buttonRect.top - stageRect.top + buttonRect.height / 2;
+    const pointerDistance = Math.hypot(pointerX - buttonCenterX, pointerY - buttonCenterY);
+
+    if (!force && pointerDistance > 148) return false;
+
+    const halfW = buttonRect.width / 2;
+    const halfH = buttonRect.height / 2;
+    const minX = halfW + 8;
+    const maxX = stageRect.width - halfW - 8;
+    const minY = halfH + 7;
+    const maxY = stageRect.height - halfH - 7;
+    const yesRect = yesRef.current?.getBoundingClientRect();
+    const yesCenterX = yesRect ? yesRect.left - stageRect.left + yesRect.width / 2 : stageRect.width * 0.28;
+    const yesCenterY = yesRect ? yesRect.top - stageRect.top + yesRect.height / 2 : stageRect.height / 2;
+    const yesHalfW = yesRect ? yesRect.width / 2 : 55;
+    const yesHalfH = yesRect ? yesRect.height / 2 : 24;
+
+    const candidates = [];
+    const columns = [0.12, 0.36, 0.64, 0.88];
+    const rows = [0.24, 0.76];
+    for (const col of columns) {
+      for (const row of rows) {
+        candidates.push({
+          x: minX + (maxX - minX) * col,
+          y: minY + (maxY - minY) * row
+        });
+      }
+    }
+    for (let i = 0; i < 28; i++) {
+      candidates.push({
+        x: minX + Math.random() * Math.max(1, maxX - minX),
+        y: minY + Math.random() * Math.max(1, maxY - minY)
+      });
+    }
+
+    const safeCandidates = candidates.filter((candidate) => {
+      const overlapsYes =
+        Math.abs(candidate.x - yesCenterX) < halfW + yesHalfW + 12 &&
+        Math.abs(candidate.y - yesCenterY) < halfH + yesHalfH + 9;
+      const tooCloseToCurrent = Math.hypot(candidate.x - buttonCenterX, candidate.y - buttonCenterY) < 78;
+      return !overlapsYes && !tooCloseToCurrent;
+    });
+
+    const pool = safeCandidates.length ? safeCandidates : candidates;
+    const destination = pool.reduce((best, candidate) => {
+      const score =
+        Math.hypot(candidate.x - pointerX, candidate.y - pointerY) +
+        Math.hypot(candidate.x - buttonCenterX, candidate.y - buttonCenterY) * 0.35 +
+        Math.random() * 34;
+      return !best || score > best.score ? { ...candidate, score } : best;
+    }, null);
+
+    if (!destination) return false;
+    lastDodgeAtRef.current = now;
+    setNoPosition({ x: destination.x, y: destination.y });
+    setNoMoves((moves) => moves + 1);
+    return true;
+  };
+
+  const handleQuestionPointerMove = (event) => {
+    if (event.pointerType !== "mouse") return;
+    dodgeNo(event.clientX, event.clientY);
+  };
+
+  const handleNoPointerDown = (event) => {
+    if (event.pointerType === "mouse") return;
+    if (touchDodgesRef.current < 3) {
+      event.preventDefault();
+      touchDodgesRef.current += 1;
+      dodgeNo(event.clientX, event.clientY, true);
+    }
   };
 
   const chooseYes = () => {
@@ -165,9 +237,19 @@ function App() {
           <p className="eyebrow">ONE LITTLE QUESTION</p>
           <h2>Shall we make a few more memories in 2027?</h2>
           <p className="question-sub">More random conversations, small laughs, and stories to swap?</p>
-          <div className="button-stage">
-            <button className="yes-btn" onClick={chooseYes}>Yes, let's ✳</button>
-            <button ref={noRef} className="no-btn" onMouseEnter={dodgeNo} onPointerDown={(e) => { if (e.pointerType !== "mouse") dodgeNo(e); }} onClick={chooseNo} style={{ transform: `translate(${noOffset.x}px, ${noOffset.y}px)` }}>Not sure</button>
+          <div
+            className="button-stage"
+            ref={buttonStageRef}
+            onPointerMove={handleQuestionPointerMove}
+          >
+            <button ref={yesRef} className="yes-btn" onClick={chooseYes}>Yes, let's ✳</button>
+            <button
+              ref={noRef}
+              className="no-btn"
+              onPointerDown={handleNoPointerDown}
+              onClick={chooseNo}
+              style={noPosition ? { left: noPosition.x, top: noPosition.y } : undefined}
+            >Not sure</button>
           </div>
           <span className="question-foot">No pressure, promise.</span>
         </div>
@@ -183,7 +265,7 @@ function App() {
           <p>Have a beautiful year ahead, Amirdha. Keep your spark.</p>
           <div className="ending-sign">With a little warmth, <br /><em>Yesu</em> <span>♡</span></div>
         </article>
-        <button className="restart-btn" onClick={() => { setChoice(""); setNoMoves(0); setNoOffset({x:0,y:0}); go(0); }}><ArrowLeft size={15} /> Read it again</button>
+        <button className="restart-btn" onClick={() => { setChoice(""); setNoMoves(0); setNoPosition(null); touchDodgesRef.current = 0; lastDodgeAtRef.current = 0; go(0); }}><ArrowLeft size={15} /> Read it again</button>
       </section>}
 
       <footer className="site-footer">
