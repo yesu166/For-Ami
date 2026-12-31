@@ -1,6 +1,6 @@
 # For Ami
 
-A standalone, single-file New Year story for Amirdha.
+A small illustrated New Year story.
 
 ## Run it
 

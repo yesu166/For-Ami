@@ -1,3 +1,5 @@
+import "./scenes.css";
+
 const pages = [...document.querySelectorAll(".page")];
 const dots = [...document.querySelectorAll(".progress i")];
 const pageCount = document.getElementById("pageCount");
@@ -15,12 +17,19 @@ function showPage(index) {
   });
   dots.forEach((dot, i) => dot.classList.toggle("active", i <= currentPage));
   pageCount.textContent = String(currentPage + 1).padStart(2, "0") + " / 06";
+  document.dispatchEvent(new CustomEvent("forami:scene", {detail: currentPage}));
   window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-document.getElementById("openLetter").addEventListener("click", (event) => {
-  event.currentTarget.classList.add("opened");
-  window.setTimeout(() => showPage(1), 240);
+const openButton = document.getElementById("openLetter");
+openButton.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") openButton.classList.add("priming");
+});
+openButton.addEventListener("pointerleave", () => openButton.classList.remove("priming"));
+openButton.addEventListener("pointerdown", () => openButton.classList.add("priming"));
+openButton.addEventListener("click", () => {
+  openButton.classList.add("opened");
+  window.setTimeout(() => showPage(1), 280);
 });
 document.querySelectorAll("[data-next]").forEach(button => {
   button.addEventListener("click", () => showPage(currentPage + 1));
@@ -28,6 +37,7 @@ document.querySelectorAll("[data-next]").forEach(button => {
 
 const audio = document.getElementById("song");
 const record = document.getElementById("record");
+const musicCard = document.querySelector(".music-card");
 const musicToggle = document.getElementById("musicToggle");
 const playIcon = document.getElementById("playIcon");
 const playLabel = document.getElementById("playLabel");
@@ -35,9 +45,11 @@ const musicStatus = document.getElementById("musicStatus");
 
 function setMusicState(playing) {
   record.classList.toggle("spinning", playing);
+  musicCard.classList.toggle("playing", playing);
   playIcon.textContent = playing ? "❚❚" : "▶";
   playLabel.textContent = playing ? "Pause the song" : "Play the song";
   musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+  document.dispatchEvent(new CustomEvent("forami:music", {detail: playing}));
 }
 
 musicToggle.addEventListener("click", async () => {
@@ -164,6 +176,13 @@ function escapeNo(pointerX, pointerY, force = false) {
   escapeCount++;
   noButton.style.left = (destination.x / arenaRect.width * 100) + "%";
   noButton.style.top = (destination.y / arenaRect.height * 100) + "%";
+  noButton.classList.remove("dodge");
+  void noButton.offsetWidth;
+  noButton.classList.add("dodge");
+  const questionCard = document.querySelector(".question-card");
+  questionCard.classList.remove("react");
+  void questionCard.offsetWidth;
+  questionCard.classList.add("react");
 
   if (escapeCount >= maxEscapes) {
     noIsSettled = true;
@@ -195,22 +214,32 @@ noButton.addEventListener("pointerdown", event => {
   }
 });
 
+function finishQuestion(eyebrow, title, text) {
+  document.querySelector('[data-page="4"]').classList.add("chosen");
+  endingEyebrow.textContent = eyebrow;
+  endingTitle.textContent = title;
+  endingText.textContent = text;
+  window.setTimeout(() => showPage(5), 180);
+}
+
 noButton.addEventListener("click", event => {
   if (event.detail !== 0 && performance.now() - lastEscape < 500 && !noIsSettled) {
     event.preventDefault();
     return;
   }
-  endingEyebrow.textContent = "A LITTLE WISH, EITHER WAY";
-  endingTitle.textContent = "Here's to a lovely new chapter.";
-  endingText.textContent = "Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.";
-  showPage(5);
+  finishQuestion(
+    "A LITTLE WISH, EITHER WAY",
+    "Here's to a lovely new chapter.",
+    "Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come."
+  );
 });
 
 yesButton.addEventListener("click", () => {
-  endingEyebrow.textContent = "THAT MAKES ME SMILE";
-  endingTitle.textContent = "Here's to a few more chapters.";
-  endingText.textContent = "I'd like that. Here's to more random conversations, unexpected laughs, and getting to know each other a little better along the way.";
-  showPage(5);
+  finishQuestion(
+    "THAT MAKES ME SMILE",
+    "Here's to a few more chapters.",
+    "I'd like that. Here's to more random conversations, unexpected laughs, and getting to know each other a little better along the way."
+  );
 });
 
 window.addEventListener("resize", clampNoButton, {passive:true});
@@ -223,7 +252,9 @@ document.getElementById("restart").addEventListener("click", () => {
   noIsSettled = false;
   noButton.style.left = "";
   noButton.style.top = "";
-  noButton.classList.remove("settled");
+  noButton.classList.remove("settled", "dodge");
+  document.querySelector('[data-page="4"]').classList.remove("chosen", "react");
+  openButton.classList.remove("priming", "opened");
   questionFoot.textContent = "No pressure, promise.";
   showPage(0);
 });
@@ -283,7 +314,7 @@ if (!reducedMotion) {
 
     const halos = [];
     for (let i=0;i<3;i++) {
-      const material = new MeshBasicMaterial({color:palette[i],transparent:true,opacity:.10,side:DoubleSide});
+      const material = new MeshBasicMaterial({color:palette[i],transparent:true,opacity:.10,side:DoubleSide,depthWrite:false});
       const ring = new Mesh(new TorusGeometry(.5,.012,6,64),material);
       ring.position.set(i===1?7:-7,i===2?-4:4,-2);
       ring.scale.setScalar(i===1?1.25:.9);
@@ -314,6 +345,29 @@ if (!reducedMotion) {
     window.addEventListener("resize",resize,{passive:true});
     window.addEventListener("orientationchange",onOrientation,{passive:true});
 
+    const moods = [
+      {drift:1,halo:.10,parallax:1},
+      {drift:.5,halo:.06,parallax:.5},
+      {drift:1.3,halo:.13,parallax:.9},
+      {drift:.75,halo:.11,parallax:.7},
+      {drift:1.1,halo:.12,parallax:1.2},
+      {drift:.45,halo:.09,parallax:.5}
+    ];
+    let sceneIndex = currentPage;
+    let musicPlaying = false;
+    let targetMood = moods[sceneIndex];
+    let drift = 1;
+    let haloAlpha = .10;
+    let parallax = 1;
+    const onScene = event => {
+      sceneIndex = event.detail;
+      targetMood = moods[sceneIndex] || moods[0];
+    };
+    const onMusic = event => { musicPlaying = event.detail; };
+    document.addEventListener("forami:scene",onScene);
+    document.addEventListener("forami:music",onMusic);
+    document.dispatchEvent(new CustomEvent("forami:scene",{detail:sceneIndex}));
+
     let frame = 0;
     let previous = 0;
     let elapsed = 0;
@@ -324,22 +378,29 @@ if (!reducedMotion) {
       const delta = Math.min((time-previous)/1000||0,.04);
       previous = time;
       elapsed += delta;
+      const ease = Math.min(1,delta*2);
+      drift += (targetMood.drift * (musicPlaying && sceneIndex === 3 ? 1.45 : 1) - drift) * ease;
+      haloAlpha += (targetMood.halo - haloAlpha) * ease;
+      parallax += (targetMood.parallax - parallax) * ease;
       objects.forEach((item,index) => {
-        item.mesh.position.y += item.speed * delta;
+        item.mesh.position.y += item.speed * delta * drift;
         if (item.mesh.position.y > 7.5) {
           item.mesh.position.y = -7.5;
           item.mesh.position.x = (Math.random()-.5)*18;
           item.baseX = item.mesh.position.x;
         }
-        item.mesh.position.x = item.baseX + Math.sin(elapsed*.5+item.phase)*item.sway;
-        item.mesh.rotation.z += item.spin*delta;
+        item.mesh.position.x = item.baseX + Math.sin(elapsed*.5*drift+item.phase)*item.sway;
+        item.mesh.rotation.z += item.spin*delta*drift;
         item.mesh.rotation.x = Math.sin(elapsed*.25+index)*.08;
       });
-      halos.forEach((ring,index) => { ring.rotation.z += delta*(index%2?-.08:.06); });
+      halos.forEach((ring,index) => {
+        ring.rotation.z += delta*(index%2?-.08:.06)*drift;
+        ring.material.opacity = haloAlpha;
+      });
       pointer.x += (target.x-pointer.x)*.025;
       pointer.y += (target.y-pointer.y)*.025;
-      camera.position.x = pointer.x;
-      camera.position.y = pointer.y;
+      camera.position.x = pointer.x*parallax;
+      camera.position.y = pointer.y*parallax;
       camera.lookAt(0,0,0);
       renderer.render(scene,camera);
       frame = requestAnimationFrame(draw);
@@ -359,6 +420,8 @@ if (!reducedMotion) {
       window.removeEventListener("resize",resize);
       window.removeEventListener("orientationchange",onOrientation);
       document.removeEventListener("visibilitychange",visibility);
+      document.removeEventListener("forami:scene",onScene);
+      document.removeEventListener("forami:music",onMusic);
       const geometries = new Set();
       const materials = new Set();
       scene.traverse(obj => {

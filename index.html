@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eaf1f7">
-  <meta name="app-version" content="2027.01-hidden-scenes-layout-fix">
-  <meta name="description" content="A little New Year story for Amirdha.">
-  <title>A little something for Amirdha · 2027</title>
+  <meta name="app-version" content="2027.02-storybook-motion">
+  <meta name="description" content="A little New Year story.">
+  <title>A little something · 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf1f7'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23d8899e'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -28,14 +29,13 @@
     .progress{display:flex;justify-content:center;gap:7px;padding:23px 0 5px}
     .progress i{width:5px;height:5px;border-radius:9px;background:#b7c7d5;transition:width .3s,background-color .3s}
     .progress i.active{width:19px;background:#5d86a9}
-    .page{width:min(100%,1080px);margin:0 auto;min-height:calc(100svh - 160px);min-height:calc(100dvh - 160px);padding:42px 0 30px;display:flex;flex-direction:column;justify-content:center;animation:arrive .45s ease both}
+    .page{width:min(100%,1080px);margin:0 auto;min-height:calc(100svh - 160px);min-height:calc(100dvh - 160px);padding:42px 0 30px;display:flex;flex-direction:column;justify-content:center}
     .page[hidden]{display:none!important}
     .page.intro{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;justify-content:stretch;gap:clamp(36px,6vw,88px);min-height:calc(100svh - 160px);min-height:calc(100dvh - 160px);padding-block:26px}
     .intro-copy{min-width:0;width:100%;max-width:570px;padding:0;text-align:left;justify-self:start}
     .intro .art{width:100%;max-width:450px;height:clamp(330px,52svh,450px);min-height:330px;justify-self:end}
     .intro .cat-badge{width:178px;height:178px}
     .intro .cat-illustration{width:154px;height:154px}
-    @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .eyebrow,.kicker{font:10px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7790a4}
     .kicker{margin-bottom:23px}
     h1,h2{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.035em;margin:0;color:var(--ink)}
@@ -45,7 +45,7 @@
     p{margin:0}
     .lede{font-size:17px;line-height:1.8;color:#62788d;margin-top:23px;max-width:28rem}
     .intro-copy .eyebrow{margin-bottom:23px}
-    .art{width:100%;max-width:460px;position:relative;background:linear-gradient(135deg,rgba(255,254,249,.97),rgba(250,251,248,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 20px 58px rgba(61,91,119,.14),inset 0 0 0 1px rgba(255,255,255,.72);transform:rotate(1.1deg);display:grid;place-items:center}
+    .art{width:100%;max-width:460px;position:relative;background:linear-gradient(135deg,rgba(255,254,249,.97),rgba(250,251,248,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 20px 58px rgba(61,91,119,.14),inset 0 0 0 1px rgba(255,255,255,.72);transform:rotate(var(--art-tilt,1.1deg));display:grid;place-items:center}
     .art:after{content:"";position:absolute;inset:13px;border:1px solid rgba(112,151,181,.13);pointer-events:none}
     .cat-badge{width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f0f7fc 0,#e4eff8 58%,#d7e6f1 100%);border:1px solid rgba(106,145,174,.16);display:grid;place-items:center;box-shadow:0 12px 25px rgba(88,123,151,.12),inset 0 2px 8px rgba(255,255,255,.8);position:relative;z-index:1;animation:catFloat 4s ease-in-out infinite}
     .cat-illustration{width:154px;height:154px;overflow:visible;filter:drop-shadow(0 3px 1px rgba(65,92,112,.08))}
@@ -131,11 +131,11 @@
       .site{--page-pad:20px;background-size:34px 34px}
       header{min-height:62px;padding:10px 0}
       .page{min-height:calc(100svh - 142px);min-height:calc(100dvh - 142px);padding:28px 0 24px}
-      .page.intro{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:22px;min-height:calc(100svh - 152px);min-height:calc(100dvh - 152px);padding:20px 0 18px}
+      .page.intro{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:28px;min-height:calc(100svh - 152px);min-height:calc(100dvh - 152px);padding:20px 0 18px}
       .intro-copy{padding:0;width:100%;max-width:none}
       .lede{font-size:16px;line-height:1.75;margin-top:18px;max-width:none}
       .open{margin-top:30px}
-      .intro .art{height:min(52vw,250px);min-height:220px;width:min(100%,420px);max-width:420px;align-self:center;justify-self:center;transform:rotate(.8deg)}
+      .intro .art{height:min(52vw,250px);min-height:220px;width:min(100%,420px);max-width:420px;align-self:center;justify-self:center;--art-tilt:.8deg;transform:rotate(var(--art-tilt))}
       .intro .cat-badge{width:132px;height:132px}
       .intro .cat-illustration{width:116px;height:116px}
       .heart-doodle{font-size:40px;top:24px;right:28px}
@@ -185,7 +185,7 @@
     @media(max-width:360px){
       .site{--page-pad:16px}
       .page{padding:24px 0 20px}
-      .page.intro{gap:18px}
+      .page.intro{gap:24px}
       .intro .art{height:196px;min-height:188px}
       .intro .cat-badge{width:118px;height:118px}
       .intro .cat-illustration{width:104px;height:104px}
@@ -201,7 +201,7 @@
     @media(max-height:740px) and (max-width:700px){
       .page,.page.intro{min-height:auto}
     }
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
@@ -219,16 +219,27 @@
     <section class="page active intro" data-page="0">
       <div class="intro-copy">
         <p class="eyebrow">A LITTLE NEW YEAR SURPRISE</p>
-        <h1>For <em>Amirdha.</em></h1>
+        <h1>For <em>you.</em></h1>
         <p class="lede">A tiny pause before the calendar turns.<br>Something I wanted you to have.</p>
         <button class="open" id="openLetter" aria-label="Open the little note">
-          <span class="envelope"><span class="flap"></span><span class="seal">a</span></span>
+          <span class="envelope" aria-hidden="true">
+            <span class="paper-sheet"><i></i><i></i><i></i></span>
+            <span class="flap"></span><span class="seal">a</span>
+            <span class="burst"><i>✳</i><i>✧</i><i>✿</i></span>
+          </span>
           <span class="open-label">Open the little note <span>→</span></span>
         </button>
       </div>
       <div class="art" aria-hidden="true">
         <span class="tape one"></span><span class="tape two"></span>
         <span class="heart-doodle">♡</span>
+        <span class="petal p1">✿</span><span class="petal p2">✽</span><span class="petal p3">✧</span>
+        <span class="mini-star s1">✧</span><span class="mini-star s2">✳</span>
+        <svg class="paper-bird" viewBox="0 0 64 40" aria-hidden="true">
+          <path class="wing back" d="M32 21 L10 7 L24 24 Z" fill="#c7d9e7"/>
+          <path class="body" d="M12 24 L34 15 L56 23 L38 27 L27 33 Z" fill="#fffaf0" stroke="#7c98ad" stroke-width="1.4" stroke-linejoin="round"/>
+          <path class="wing front" d="M30 20 L18 2 L43 21 Z" fill="#e8eff5" stroke="#7c98ad" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
         <div class="cat-badge" aria-label="A little illustrated cat">
           <svg class="cat-illustration" viewBox="0 0 180 180" role="img" aria-label="A sleepy cream-coloured kitten">
             <ellipse cx="91" cy="151" rx="44" ry="8" fill="#b9cddd" opacity=".48"/>
@@ -252,15 +263,24 @@
       </div>
     </section>
 
-    <section class="page" data-page="1" hidden>
+    <section class="page letter-scene" data-page="1" hidden>
       <div class="kicker">01 / A NOTE TO YOU</div>
-      <article class="letter-card">
-        <div class="letter-top"><span>31 December, 2026</span><span>✳</span></div>
-        <h2>Dear Amirdha,</h2>
-        <p>Well, the year is almost at its last page. Before it slips away, I wanted to leave you a little note rather than another copy-paste New Year greeting.</p>
-        <p>I'm glad our paths crossed this year. Some conversations have a way of making an ordinary day feel a bit less ordinary, and I have enjoyed the little moments we've shared.</p>
-        <p class="signature">— Yesu <span>♡</span></p>
-      </article>
+      <div class="letter-stage">
+        <span class="stationery clip" aria-hidden="true">
+          <svg viewBox="0 0 26 52" aria-hidden="true"><path d="M8 41 V13 a5 5 0 0 1 10 0 V37 a3 3 0 0 1 -6 0 V16" fill="none" stroke="#9eb0be" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="stationery sprig" aria-hidden="true">
+          <svg viewBox="0 0 54 46" aria-hidden="true"><path d="M27 43 Q25 25 33 10" fill="none" stroke="#8fa98f" stroke-width="2" stroke-linecap="round"/><path d="M27 32 Q16 30 14 21 Q24 21 27 32 M29 24 Q39 22 41 14 Q31 14 29 24" fill="#b9cfb2"/><circle cx="34" cy="9" r="5" fill="#e7aab8"/><circle cx="34" cy="9" r="1.8" fill="#f6e3bb"/></svg>
+        </span>
+        <span class="stationery seal-mark" aria-hidden="true">✳</span>
+        <article class="letter-card">
+          <div class="letter-top"><span>31 December, 2026</span><span>✳</span></div>
+          <h2>Dear Amirdavarshini,</h2>
+          <p>Well, the year is almost at its last page. Before it slips away, I wanted to leave you a little note rather than another copy-paste New Year greeting.</p>
+          <p>I'm glad our paths crossed this year. Some conversations have a way of making an ordinary day feel a bit less ordinary, and I have enjoyed the little moments we've shared.</p>
+          <p class="signature">— Yesu <span>♡</span></p>
+        </article>
+      </div>
       <div class="scene-footer"><button class="next" data-next>There's more <span>→</span></button></div>
     </section>
 
@@ -268,7 +288,22 @@
       <div class="kicker">02 / WISHING YOU WELL</div>
       <div class="wish-layout">
         <div class="wish-art" aria-hidden="true">
-          <div class="sun"></div><span class="flower a">✿</span><span class="flower b">✽</span>
+          <span class="cloud c1"></span><span class="cloud c2"></span>
+          <div class="sun"></div>
+          <div class="hill back"></div><div class="hill front"></div>
+          <span class="flower a">✿</span><span class="flower b">✽</span>
+          <span class="flower c">✿</span><span class="flower d">✽</span>
+          <span class="mushroom m1"><i></i></span><span class="mushroom m2"><i></i></span>
+          <span class="sprout s1">❦</span><span class="sprout s2">❧</span>
+          <svg class="butterfly" viewBox="0 0 40 34" aria-hidden="true">
+            <path class="wing left" d="M20 17 C10 2 1 7 5 17 C1 25 11 30 20 19Z" fill="#e8b3c0" stroke="#c68d9c" stroke-width="1.2"/>
+            <path class="wing right" d="M20 17 C30 2 39 7 35 17 C39 25 29 30 20 19Z" fill="#f2d38e" stroke="#c6a56b" stroke-width="1.2"/>
+            <path d="M20 12 V25" stroke="#6c7d8c" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="critter">
+            <svg viewBox="0 0 42 26" aria-hidden="true"><path d="M10 22 C8 12 18 8 27 10 C34 12 38 16 38 22Z" fill="#d9a98e" stroke="#9b7d6b" stroke-width="1.5"/><path d="M14 22 C13 16 20 13 27 15" fill="none" stroke="#f3e2cf" stroke-width="1.5"/><path d="M35 13 Q37 7 33 6 M35 13 Q39 9 39 5" fill="none" stroke="#9b7d6b" stroke-width="1.3" stroke-linecap="round"/><circle cx="33" cy="11" r="1.2" fill="#5f5b57"/></svg>
+          </span>
+          <span class="firefly f1"></span><span class="firefly f2"></span><span class="firefly f3"></span><span class="firefly f4"></span>
           <div class="little-note">keep<br>your<br>sparkle</div>
           <div class="stamp">2027<br><small>new beginnings</small></div>
         </div>
@@ -287,8 +322,16 @@
       <div class="kicker">03 / A SONG FOR THE MOMENT</div>
       <div class="music-card">
         <div class="record-wrap">
-          <div class="record" id="record"><div class="record-label"><span>for ami</span><b>♫</b></div></div>
+          <div class="record" id="record"><div class="record-label"><span>side a</span><b>♫</b></div></div>
+          <svg class="tonearm" viewBox="0 0 120 150" aria-hidden="true">
+            <circle cx="98" cy="22" r="12" fill="#d8d2c5" stroke="#a9b4bd" stroke-width="3"/>
+            <path d="M98 22 L84 86 L64 112" fill="none" stroke="#b9c2c9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="54" y="108" width="18" height="11" rx="2" transform="rotate(-38 63 113)" fill="#7d8d9a"/>
+          </svg>
+          <div class="sound-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="floating-notes" aria-hidden="true"><span>♪</span><span>♫</span></div>
           <div class="record-spark">✳</div>
+          <span class="rec-star r1">✧</span><span class="rec-star r2">✳</span>
         </div>
         <div class="music-copy">
           <p class="eyebrow">A SMALL SOUNDTRACK</p>
@@ -306,6 +349,8 @@
       <div class="kicker">04 / BEFORE YOU GO</div>
       <div class="question-card">
         <span class="question-heart">♡</span>
+        <span class="question-star q1" aria-hidden="true">✧</span>
+        <span class="question-star q2" aria-hidden="true">✳</span>
         <p class="eyebrow">ONE LITTLE QUESTION</p>
         <h2>Shall we make a few more memories in 2027?</h2>
         <p class="question-sub">More random conversations, small laughs, and stories to swap?</p>
@@ -317,16 +362,21 @@
       </div>
     </section>
 
-    <section class="page" data-page="5" hidden>
+    <section class="page ending-scene" data-page="5" hidden>
       <div class="kicker">05 / THE LAST PAGE</div>
-      <div class="sparkles" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
-      <article class="ending-card">
-        <p class="eyebrow" id="endingEyebrow">A LITTLE WISH, EITHER WAY</p>
-        <h2 id="endingTitle">Here's to a lovely new chapter.</h2>
-        <p id="endingText">Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.</p>
-        <p>Have a beautiful year ahead, Amirdha. Keep your spark.</p>
-        <div class="ending-sign">With a little warmth,<br><em>Yesu</em> <span>♡</span></div>
-      </article>
+      <div class="ending-stage">
+        <span class="ending-deco d1" aria-hidden="true">✿</span>
+        <span class="ending-deco d2" aria-hidden="true">✧</span>
+        <span class="ending-deco d3" aria-hidden="true">✳</span>
+        <div class="sparkles" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
+        <article class="ending-card">
+          <p class="eyebrow" id="endingEyebrow">A LITTLE WISH, EITHER WAY</p>
+          <h2 id="endingTitle">Here's to a lovely new chapter.</h2>
+          <p id="endingText">Whatever 2027 brings, I hope it gives you plenty of reasons to smile, explore, and feel proud of how far you've come.</p>
+          <p>Have a beautiful year ahead. Keep your spark.</p>
+          <div class="ending-sign">With a little warmth,<br><em>Yesu</em> <span>♡</span></div>
+        </article>
+      </div>
       <button class="restart" id="restart">← Read it again</button>
     </section>
 

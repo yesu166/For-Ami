@@ -1,0 +1,277 @@
+/* Scene 1 — Welcome: staged arrival, paper bird, drifting petals, twinkling stars */
+.page[data-page="0"] .intro-copy > *{animation:welcomeRise .7s cubic-bezier(.22,1,.36,1) both}
+.page[data-page="0"] .intro-copy > :nth-child(1){animation-delay:.04s}
+.page[data-page="0"] .intro-copy > :nth-child(2){animation-delay:.14s}
+.page[data-page="0"] .intro-copy > :nth-child(3){animation-delay:.26s}
+.page[data-page="0"] .intro-copy > :nth-child(4){animation-delay:.38s}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.page[data-page="0"] .art{animation:artSettle .85s cubic-bezier(.2,.9,.25,1) .18s both}
+@keyframes artSettle{from{opacity:0;transform:translateY(20px) rotate(calc(var(--art-tilt,1.1deg) - 3deg)) scale(.96)}to{opacity:1;transform:translateY(0) rotate(var(--art-tilt,1.1deg)) scale(1)}}
+.page[data-page="0"] .tape.one{animation:tapeIn .5s ease-out .42s both}
+.page[data-page="0"] .tape.two{animation:tapeIn .5s ease-out .54s both}
+@keyframes tapeIn{from{opacity:0;transform:translateY(-12px) rotate(-18deg)}to{opacity:1;transform:translateY(0) rotate(var(--tape-rot,0deg))}}
+.page[data-page="0"] .tape.one{--tape-rot:-12deg}
+.page[data-page="0"] .tape.two{--tape-rot:9deg}
+.page[data-page="0"] .heart-doodle{animation:heartIn .75s cubic-bezier(.22,1,.36,1) .5s both}
+@keyframes heartIn{from{opacity:0;transform:translateY(14px) rotate(-6deg) scale(.7)}to{opacity:1;transform:translateY(0) rotate(13deg) scale(1)}}
+.page[data-page="0"] .caption{animation:welcomeRise .6s ease-out .62s both}
+.page[data-page="0"] .star-doodle{animation-delay:.1s}
+
+.petal,.mini-star{position:absolute;pointer-events:none;z-index:2;color:#d98c9e}
+.petal.p1{font-size:20px;left:12%;bottom:26%;animation:petalIn .9s cubic-bezier(.22,1,.36,1) .36s both}
+.petal.p2{font-size:15px;right:18%;bottom:19%;color:#d8a56e;animation:petalIn .9s cubic-bezier(.22,1,.36,1) .52s both}
+.petal.p3{font-size:13px;left:24%;top:20%;color:#b6c9d9;animation:petalIn .9s cubic-bezier(.22,1,.36,1) .66s both}
+.mini-star.s1{font-size:16px;right:24%;top:26%;color:#d8a56e;animation:starAppear 1.1s ease-in-out .7s both,starBlink 3.8s ease-in-out 1.8s infinite}
+.mini-star.s2{font-size:12px;left:8%;bottom:14%;color:#c998a8;animation:starAppear 1.1s ease-in-out .84s both,starBlink 4.4s ease-in-out 1.9s infinite}
+@keyframes petalIn{from{opacity:0;transform:translate(-10px,-26px) rotate(-45deg) scale(.5)}to{opacity:.92;transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes starAppear{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:.9;transform:scale(1) rotate(0)}}
+@keyframes starBlink{0%,100%{opacity:.55}50%{opacity:1}}
+
+.paper-bird{position:absolute;top:16%;left:8%;width:58px;height:36px;overflow:visible;z-index:3;pointer-events:none;animation:birdFly 1.8s cubic-bezier(.22,1,.36,1) .3s both}
+.paper-bird .wing{transform-box:fill-box;transform-origin:20% 100%;animation:wingFlap .55s ease-in-out infinite}
+.paper-bird .wing.back{animation-delay:.12s}
+@keyframes birdFly{0%{opacity:0;transform:translate(-24px,26px) rotate(-9deg)}35%{opacity:1}100%{opacity:1;transform:translate(var(--bird-travel,170px),-10px) rotate(2deg)}}
+@keyframes wingFlap{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+
+/* Scene 2 — Envelope: physical flap, sliding paper, small emerging details */
+.envelope{perspective:560px;overflow:visible}
+.envelope .paper-sheet{position:absolute;left:15px;right:15px;bottom:10px;height:80px;background:#fffdf7;border:1px solid #dfd5c4;box-shadow:0 5px 14px rgba(53,77,98,.12);z-index:0;transform-origin:50% 100%;transform:translateY(0) rotate(0);transition:transform .68s cubic-bezier(.2,.9,.25,1)}
+.envelope .paper-sheet i{display:block;height:2px;margin:15px 12px 0;border-radius:2px;background:#d8e2ea}
+.envelope .paper-sheet i:nth-child(2){width:72%}
+.envelope .paper-sheet i:nth-child(3){width:46%}
+.envelope .flap{z-index:3;backface-visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.3,1)}
+.envelope .seal{z-index:4;transition:opacity .22s,transform .3s}
+.open.priming .flap{transform:rotateX(150deg)}
+.open.priming .seal{opacity:0;transform:scale(.6)}
+.burst{position:absolute;left:50%;top:36%;z-index:5;pointer-events:none}
+.burst i{position:absolute;font-size:15px;color:#d98b82;opacity:0}
+.burst i:nth-child(1){margin-left:-44px}
+.burst i:nth-child(2){margin-left:-4px;color:#d8a56e}
+.burst i:nth-child(3){margin-left:28px;color:#b8c9d9}
+.open.opened .envelope{animation:envelopeDip .5s ease-out both}
+.open.opened .flap{transform:rotateX(180deg)}
+.open.opened .seal{opacity:0;transform:scale(.5)}
+.open.opened .paper-sheet{transform:translateY(-68px) rotate(-3deg)}
+.open.opened .burst i{animation:burstOut .62s cubic-bezier(.2,.8,.3,1) .14s both}
+.open.opened .burst i:nth-child(2){animation-delay:.2s}
+.open.opened .burst i:nth-child(3){animation-delay:.26s}
+@keyframes envelopeDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(3px) rotate(-1.5deg)}100%{transform:translateY(-3px) rotate(0)}}
+@keyframes burstOut{0%{opacity:0;transform:translateY(6px) scale(.4) rotate(-20deg)}60%{opacity:1}100%{opacity:.95;transform:translateY(-52px) scale(1) rotate(16deg)}}
+
+/* Scene 3 — Letter: unfolding paper, progressive text, small stationery */
+.letter-stage,.ending-stage{position:relative;width:min(100%,650px);margin:0 auto}
+.letter-stage .letter-card,.ending-stage .ending-card{width:100%}
+.page[data-page="1"] .kicker{animation:welcomeRise .45s ease both}
+.page[data-page="1"] .letter-card{transform-origin:50% 10%;animation:letterUnfold .75s cubic-bezier(.2,.9,.25,1) .1s both}
+@keyframes letterUnfold{from{opacity:0;transform:translateY(24px) rotateX(10deg) scale(.97);box-shadow:0 8px 22px rgba(47,77,104,.06)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1);box-shadow:0 20px 60px rgba(47,77,104,.12)}}
+.page[data-page="1"] .letter-top{animation:welcomeRise .45s ease .28s both}
+.page[data-page="1"] .letter-card h2{animation:welcomeRise .5s ease .38s both}
+.page[data-page="1"] .letter-card p:nth-of-type(1){animation:welcomeRise .55s ease .54s both}
+.page[data-page="1"] .letter-card p:nth-of-type(2){animation:welcomeRise .55s ease .7s both}
+.page[data-page="1"] .letter-card .signature{animation:welcomeRise .5s ease .86s both}
+.page[data-page="1"] .scene-footer{animation:welcomeRise .45s ease .96s both}
+
+.stationery{position:absolute;pointer-events:none;z-index:2}
+.stationery.clip{right:10px;top:-17px;width:22px;height:44px;transform-origin:50% 0;animation:clipIn .65s cubic-bezier(.22,1,.36,1) .58s both}
+.stationery.clip svg{width:100%;height:100%}
+.stationery.sprig{left:-14px;bottom:-18px;width:52px;animation:sprigIn .75s cubic-bezier(.22,1,.36,1) .78s both}
+.stationery.sprig svg{width:100%;height:100%}
+.stationery.seal-mark{right:18px;bottom:-10px;font-size:22px;color:#d98b82;animation:starAppear .6s ease .92s both}
+@keyframes clipIn{from{opacity:0;transform:translateY(-18px) rotate(-12deg)}to{opacity:1;transform:translateY(0) rotate(6deg)}}
+@keyframes sprigIn{from{opacity:0;transform:translate(-10px,14px) rotate(-16deg) scale(.8)}to{opacity:1;transform:translate(0,0) rotate(-6deg) scale(1)}}
+
+/* Scene 4 — Wishes: a small living garden */
+.page[data-page="2"] .kicker{animation:welcomeRise .45s ease both}
+.page[data-page="2"] .wish-art{animation:gardenFrame .7s cubic-bezier(.2,.9,.25,1) .08s both}
+@keyframes gardenFrame{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.page[data-page="2"] .wish-copy > :nth-child(1){animation:welcomeRise .5s ease .12s both}
+.page[data-page="2"] .wish-copy > :nth-child(2){animation:welcomeRise .55s ease .22s both}
+.page[data-page="2"] .wish-copy > :nth-child(3){animation:welcomeRise .55s ease .34s both}
+.page[data-page="2"] .wish-copy > :nth-child(4){animation:welcomeRise .55s ease .46s both}
+.page[data-page="2"] .wish-copy > :nth-child(5){animation:welcomeRise .55s ease .58s both}
+.page[data-page="2"] .scene-footer{animation:welcomeRise .45s ease .72s both}
+
+.cloud{position:absolute;width:72px;height:20px;border-radius:20px;background:rgba(255,255,255,.62);z-index:1}
+.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud:before{width:30px;height:30px;left:12px;top:-13px}
+.cloud:after{width:22px;height:22px;right:12px;top:-9px}
+.cloud.c1{top:9%;left:6%;animation:cloudDrift 14s ease-in-out .5s infinite alternate}
+.cloud.c2{top:23%;right:8%;transform:scale(.72);opacity:.7;animation:cloudDrift2 18s ease-in-out .8s infinite alternate}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(44px)}}
+@keyframes cloudDrift2{from{transform:scale(.72) translateX(0)}to{transform:scale(.72) translateX(-38px)}}
+.sun{z-index:1;animation:sunRise .85s cubic-bezier(.22,1,.36,1) .14s both,sunGlow 5s ease-in-out 1s infinite}
+@keyframes sunRise{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sunGlow{0%,100%{box-shadow:0 0 0 rgba(246,227,187,0)}50%{box-shadow:0 0 34px 10px rgba(246,227,187,.45)}}
+.hill{position:absolute;bottom:0;left:0;width:100%;height:36%;border-radius:50% 50% 0 0 / 60% 60% 0 0;z-index:2}
+.hill.back{background:#b2d3e6;animation:hillRise .8s cubic-bezier(.22,1,.36,1) .2s both}
+.hill.front{background:#9bc5dc;height:27%;animation:hillRise .8s cubic-bezier(.22,1,.36,1) .34s both}
+@keyframes hillRise{from{transform:translateY(45%)}to{transform:translateY(0)}}
+
+.flower{z-index:3;transform-origin:50% 100%}
+.page[data-page="2"] .flower.a{animation:bloom .75s cubic-bezier(.22,1.3,.36,1) .45s both}
+.page[data-page="2"] .flower.b{animation:bloom .75s cubic-bezier(.22,1.3,.36,1) .58s both}
+.flower.c{font-size:38px;left:30%;bottom:24px;color:#e5b7c2;z-index:4;animation:bloom .7s cubic-bezier(.22,1.3,.36,1) .72s both}
+.flower.d{font-size:32px;right:22%;bottom:30px;color:#f6e7bd;z-index:4;animation:bloom .7s cubic-bezier(.22,1.3,.36,1) .86s both}
+@keyframes bloom{from{opacity:0;transform:translateY(14px) scale(.15) rotate(-22deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+
+.mushroom{position:absolute;bottom:24px;width:26px;height:24px;z-index:4}
+.mushroom:before{content:"";position:absolute;left:9px;bottom:0;width:8px;height:15px;border-radius:0 0 4px 4px;background:#f3eee1;border:1px solid #c9c4b6}
+.mushroom:after{content:"";position:absolute;left:0;top:0;width:26px;height:15px;border-radius:14px 14px 3px 3px;background:#d9898c;border:1px solid #bf7478}
+.mushroom i{position:absolute;left:7px;top:4px;width:4px;height:4px;border-radius:50%;background:#fff6ea;z-index:1}
+.mushroom.m1{left:14%;animation:bloom .65s cubic-bezier(.22,1.3,.36,1) .64s both}
+.mushroom.m2{right:13%;bottom:18px;transform:scale(.8);animation:bloomSmall .65s cubic-bezier(.22,1.3,.36,1) .96s both}
+@keyframes bloomSmall{from{opacity:0;transform:translateY(12px) scale(.12) rotate(16deg)}to{opacity:1;transform:translateY(0) scale(.8) rotate(0)}}
+.sprout{position:absolute;bottom:26px;font-size:22px;color:#6d9a80;z-index:3}
+.sprout.s1{left:40%;bottom:16px;animation:bloom .65s ease .82s both}
+.sprout.s2{right:33%;bottom:22px;font-size:18px;animation:bloom .65s ease 1.04s both}
+
+.butterfly{position:absolute;left:10%;top:46%;width:30px;height:26px;z-index:5;pointer-events:none;animation:butterflyFlight 9s ease-in-out 1.1s infinite both}
+.butterfly .wing{transform-box:fill-box;transform-origin:50% 50%;animation:butterflyWings .32s ease-in-out infinite}
+@keyframes butterflyWings{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
+@keyframes butterflyFlight{0%{opacity:0;transform:translate(0,35px) rotate(-8deg)}12%{opacity:1}30%{transform:translate(75px,-34px) rotate(8deg)}52%{transform:translate(150px,18px) rotate(-6deg)}74%{transform:translate(105px,-48px) rotate(10deg)}90%{opacity:1;transform:translate(24px,-8px) rotate(-4deg)}100%{opacity:0;transform:translate(0,35px) rotate(-8deg)}}
+
+.critter{position:absolute;right:9%;bottom:18px;width:36px;height:22px;z-index:5;animation:critterPeek .8s cubic-bezier(.22,1,.36,1) 1.15s both}
+.critter svg{width:100%;height:100%}
+@keyframes critterPeek{from{opacity:0;transform:translateX(18px) rotate(8deg)}to{opacity:1;transform:translateX(0) rotate(0)}}
+
+.firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff4c4;box-shadow:0 0 8px 3px rgba(255,235,160,.6);z-index:5;pointer-events:none;animation:fireflyGlow 3.6s ease-in-out infinite}
+.firefly.f1{left:22%;top:40%;animation-delay:.9s}
+.firefly.f2{left:62%;top:30%;animation-delay:1.7s}
+.firefly.f3{right:18%;top:54%;animation-delay:2.3s}
+.firefly.f4{left:44%;top:60%;animation-delay:1.3s}
+@keyframes fireflyGlow{0%,100%{opacity:0;transform:translateY(3px)}45%{opacity:.95;transform:translateY(-4px)}}
+
+.little-note{z-index:6;animation:noteFloat .85s cubic-bezier(.22,1,.36,1) .42s both}
+@keyframes noteFloat{from{opacity:0;transform:translate(-50%,-42%) rotate(-14deg) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+.stamp{z-index:6;animation:stampSettle .8s cubic-bezier(.22,1,.36,1) .66s both}
+@keyframes stampSettle{from{opacity:0;transform:translateY(14px) rotate(16deg) scale(.9)}to{opacity:1;transform:translateY(0) rotate(7deg) scale(1)}}
+
+/* Scene 5 — Music: tonearm, waves, notes, gentle player response */
+.page[data-page="3"] .kicker{animation:welcomeRise .45s ease both}
+.page[data-page="3"] .record-wrap{animation:recordEnter .8s cubic-bezier(.22,1,.36,1) .12s both}
+@keyframes recordEnter{from{opacity:0;transform:translateY(16px) rotate(-18deg) scale(.92)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.page[data-page="3"] .music-card{animation:welcomeRise .65s cubic-bezier(.22,1,.36,1) .08s both;transition:background-color .45s,box-shadow .45s}
+.page[data-page="3"] .music-copy > :nth-child(1){animation:welcomeRise .5s ease .2s both}
+.page[data-page="3"] .music-copy > :nth-child(2){animation:welcomeRise .55s ease .3s both}
+.page[data-page="3"] .music-copy > :nth-child(3){animation:welcomeRise .55s ease .42s both}
+.page[data-page="3"] .music-copy > :nth-child(4){animation:welcomeRise .5s ease .54s both}
+.page[data-page="3"] .music-copy > :nth-child(5){animation:welcomeRise .5s ease .62s both}
+.page[data-page="3"] .scene-footer{animation:welcomeRise .45s ease .72s both}
+
+.tonearm{position:absolute;right:-6px;top:-10px;width:84px;height:106px;z-index:3;pointer-events:none;transform-origin:82% 15%;transform:rotate(-28deg);transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.music-card.playing .tonearm{transform:rotate(0deg)}
+.music-card.playing{background-color:rgba(255,249,240,.94);box-shadow:0 18px 52px rgba(58,90,118,.15)}
+.music-card.playing .record{box-shadow:0 16px 30px rgba(30,46,58,.28)}
+
+.sound-waves{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:4px;height:24px;z-index:4;opacity:0;transition:opacity .35s;pointer-events:none}
+.music-card.playing .sound-waves{opacity:1}
+.sound-waves i{width:3px;height:6px;border-radius:3px;background:#d98b82;animation:wave 1.1s ease-in-out infinite;animation-play-state:paused}
+.sound-waves i:nth-child(2){animation-delay:.18s}
+.sound-waves i:nth-child(3){animation-delay:.34s}
+.sound-waves i:nth-child(4){animation-delay:.12s}
+.sound-waves i:nth-child(5){animation-delay:.28s}
+.music-card.playing .sound-waves i{animation-play-state:running}
+@keyframes wave{0%,100%{height:5px}50%{height:22px}}
+
+.floating-notes{position:absolute;inset:0;pointer-events:none;z-index:4}
+.floating-notes span{position:absolute;font:20px "Playfair Display",serif;color:#d98b82;opacity:0}
+.floating-notes span:nth-child(1){left:6%;top:24%}
+.floating-notes span:nth-child(2){right:4%;top:52%;color:#d8a56e;font-size:16px}
+.music-card.playing .floating-notes span{animation:noteRise 3.2s ease-in-out infinite}
+.music-card.playing .floating-notes span:nth-child(2){animation-delay:1.4s}
+@keyframes noteRise{0%{opacity:0;transform:translateY(10px) rotate(-8deg)}25%{opacity:.9}80%{opacity:.8}100%{opacity:0;transform:translateY(-34px) rotate(10deg)}}
+
+.rec-star{position:absolute;pointer-events:none;color:#d8a56e;z-index:3}
+.rec-star.r1{left:-10px;top:18%;font-size:16px;color:#b8c9d9;animation:starBlink 3.4s ease-in-out .4s infinite}
+.rec-star.r2{left:6%;bottom:6%;font-size:13px;animation:starBlink 4.2s ease-in-out 1.2s infinite}
+.record-spark{animation:starBlink 3.6s ease-in-out .3s infinite}
+
+/* Scene 6 — Final interaction: responsive cards, polished buttons, gentle reaction */
+.page[data-page="4"] .kicker{animation:welcomeRise .45s ease both}
+.page[data-page="4"] .question-card{animation:questionEnter .7s cubic-bezier(.2,.9,.25,1) .1s both}
+@keyframes questionEnter{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.page[data-page="4"] .question-card .eyebrow{animation:welcomeRise .5s ease .24s both}
+.page[data-page="4"] .question-card h2{animation:welcomeRise .55s ease .34s both}
+.page[data-page="4"] .question-sub{animation:welcomeRise .55s ease .46s both}
+.page[data-page="4"] .arena{animation:welcomeRise .5s ease .58s both}
+.page[data-page="4"] .question-foot{animation:welcomeRise .45s ease .7s both}
+
+.question-heart{animation:heartBreathe 4.5s ease-in-out .7s infinite}
+@keyframes heartBreathe{0%,100%{transform:rotate(14deg) scale(1)}50%{transform:rotate(10deg) scale(1.08)}}
+.question-star{position:absolute;pointer-events:none;color:#d8a56e;z-index:2}
+.question-star.q1{left:26px;top:22px;font-size:18px;color:#b8c9d9;animation:starAppear .7s ease .6s both,starBlink 3.6s ease-in-out 1.3s infinite}
+.question-star.q2{left:44px;bottom:28px;font-size:13px;animation:starAppear .7s ease .74s both,starBlink 4.2s ease-in-out 1.4s infinite}
+.choice{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s,background-color .2s}
+.yes:hover{transform:translate(-50%,-50%) translateY(-3px) scale(1.03)}
+.yes:active{transform:translate(-50%,-50%) translateY(0) scale(.98)}
+.no:hover{transform:translate(-50%,-50%) translateY(-3px) scale(1.03);background:#e9eef0}
+.no:active{transform:translate(-50%,-50%) translateY(0) scale(.98)}
+.no.dodge{animation:dodgePulse .28s ease-out}
+@keyframes dodgePulse{0%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 6px rgba(216,139,158,.18)}100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 4px 12px rgba(72,96,116,.08)}}
+.page[data-page="4"].chosen .question-card{animation:cardChoose .34s ease both}
+@keyframes cardChoose{to{opacity:.4;transform:scale(.97)}}
+.page[data-page="4"].react .question-heart{animation:heartReact .4s ease-out}
+@keyframes heartReact{0%{transform:rotate(14deg) scale(1)}45%{transform:rotate(20deg) scale(1.22)}100%{transform:rotate(14deg) scale(1)}}
+
+/* Ending — a calm, settled composition */
+.page[data-page="5"] .kicker{animation:welcomeRise .45s ease both}
+.page[data-page="5"] .sparkles span{animation:starAppear .7s cubic-bezier(.22,1,.36,1) both}
+.page[data-page="5"] .sparkles span:nth-child(1){animation-delay:.12s}
+.page[data-page="5"] .sparkles span:nth-child(2){animation-delay:.24s}
+.page[data-page="5"] .sparkles span:nth-child(3){animation-delay:.36s}
+.page[data-page="5"] .ending-card{animation:endingSettle .8s cubic-bezier(.2,.9,.25,1) .18s both}
+@keyframes endingSettle{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.page[data-page="5"] .ending-card > *{animation:welcomeRise .55s ease both}
+.page[data-page="5"] .ending-card > :nth-child(1){animation-delay:.34s}
+.page[data-page="5"] .ending-card > :nth-child(2){animation-delay:.44s}
+.page[data-page="5"] .ending-card > :nth-child(3){animation-delay:.56s}
+.page[data-page="5"] .ending-card > :nth-child(4){animation-delay:.68s}
+.page[data-page="5"] .ending-card > :nth-child(5){animation-delay:.8s}
+.page[data-page="5"] .restart{animation:welcomeRise .45s ease .95s both}
+
+.ending-deco{position:absolute;pointer-events:none;color:#d8a56e;z-index:2}
+.ending-deco.d1{left:-10px;top:52px;font-size:26px;color:#e7aab8;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .5s both}
+.ending-deco.d2{right:-8px;top:30px;font-size:20px;color:#b8c9d9;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .66s both}
+.ending-deco.d3{right:-4px;bottom:36px;font-size:16px;animation:decoDrift .9s cubic-bezier(.22,1,.36,1) .8s both}
+@keyframes decoDrift{from{opacity:0;transform:translateY(18px) rotate(-18deg) scale(.7)}to{opacity:.9;transform:translateY(0) rotate(8deg) scale(1)}}
+
+@media(max-width:700px){
+  .tape.one{top:-5px}
+  .paper-bird{width:46px;height:30px;--bird-travel:125px}
+  .petal.p1{font-size:16px}
+  .petal.p2{font-size:13px}
+  .mini-star.s1{font-size:13px}
+  .mini-star.s2{font-size:10px}
+  .stationery.clip{right:6px;top:-14px;width:18px;height:36px}
+  .stationery.sprig{left:-6px;bottom:-14px;width:42px}
+  .stationery.seal-mark{right:8px;bottom:-8px;font-size:18px}
+  .cloud{width:52px;height:15px}
+  .cloud:before{width:22px;height:22px;top:-10px}
+  .cloud:after{width:16px;height:16px;top:-7px}
+  .flower.c{font-size:26px;bottom:16px}
+  .flower.d{font-size:24px;bottom:20px}
+  .mushroom{transform:scale(.85)}
+  .mushroom.m2{transform:scale(.7)}
+  .critter{width:28px;height:18px;bottom:12px}
+  .butterfly{width:24px;height:20px;animation-name:butterflyFlightMobile}
+  @keyframes butterflyFlightMobile{0%{opacity:0;transform:translate(0,24px) rotate(-8deg)}12%{opacity:1}30%{transform:translate(48px,-28px) rotate(8deg)}52%{transform:translate(100px,12px) rotate(-6deg)}74%{transform:translate(72px,-36px) rotate(10deg)}90%{opacity:1;transform:translate(18px,-6px) rotate(-4deg)}100%{opacity:0;transform:translate(0,24px) rotate(-8deg)}}
+  .tonearm{width:64px;height:82px;right:-4px;top:-8px}
+  .question-star.q1{left:14px;top:16px;font-size:14px}
+  .question-star.q2{left:24px;bottom:18px;font-size:11px}
+  .ending-deco.d1{left:-4px;top:44px;font-size:20px}
+  .ending-deco.d2{right:-4px;top:24px;font-size:16px}
+  .ending-deco.d3{right:-2px;bottom:26px;font-size:14px}
+}
+@media(max-width:360px){
+  .paper-bird{--bird-travel:92px}
+  .petal.p3,.mini-star.s2,.stationery.seal-mark,.sprout.s2,.ending-deco.d3{display:none}
+  .flower.c{left:24%}
+}
+@media (prefers-reduced-motion:reduce){
+  .butterfly,.firefly,.floating-notes span,.sound-waves i{animation:none!important;opacity:.8!important}
+  .sound-waves{opacity:0!important}
+  .music-card.playing .sound-waves{opacity:.8!important}
+  .paper-bird{animation:none!important;opacity:1!important;transform:translate(0,0)}
+  .paper-bird .wing{animation:none!important}
+}
