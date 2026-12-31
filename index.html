@@ -40,14 +40,19 @@
     .intro{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw}
     .intro-copy{padding:22px 0 50px}
     .intro-copy .eyebrow{margin-bottom:23px}
-    .art{height:390px;position:relative;background:rgba(255,253,247,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 55px rgba(61,91,119,.11);transform:rotate(1.5deg);display:grid;place-items:center}
-    .tape{position:absolute;width:94px;height:25px;background:rgba(232,169,183,.62);top:-11px}
+    .art{height:390px;position:relative;background:linear-gradient(135deg,rgba(255,254,249,.97),rgba(250,251,248,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 20px 58px rgba(61,91,119,.14),inset 0 0 0 1px rgba(255,255,255,.72);transform:rotate(1.1deg);display:grid;place-items:center}
+    .art:after{content:"";position:absolute;inset:13px;border:1px solid rgba(112,151,181,.13);pointer-events:none}
+    .cat-badge{width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f0f7fc 0,#e4eff8 58%,#d7e6f1 100%);border:1px solid rgba(106,145,174,.16);display:grid;place-items:center;box-shadow:0 12px 25px rgba(88,123,151,.12),inset 0 2px 8px rgba(255,255,255,.8);position:relative;z-index:1;animation:catFloat 4s ease-in-out infinite}
+    .cat-illustration{width:154px;height:154px;overflow:visible;filter:drop-shadow(0 3px 1px rgba(65,92,112,.08))}
+    @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+    .tape{position:absolute;width:100px;height:25px;background:rgba(232,169,183,.72);top:-11px;z-index:2;box-shadow:0 2px 5px rgba(83,102,119,.08)}
     .tape.one{left:35px;transform:rotate(-12deg)}
     .tape.two{right:38px;top:auto;bottom:-10px;transform:rotate(9deg);background:rgba(247,223,163,.75)}
     .cat{font-size:53px;background:#e1edf7;border-radius:50%;width:165px;height:165px;display:grid;place-items:center;color:#547d9d;box-shadow:inset 0 0 0 1px rgba(74,112,145,.1)}
-    .heart-doodle{position:absolute;top:34px;right:46px;font-size:54px;color:#d98c9e;transform:rotate(13deg)}
-    .caption{position:absolute;bottom:35px;left:38px;font:italic 16px "Playfair Display",serif;color:#6688a5}
-    .star-doodle{position:absolute;right:50px;bottom:50px;color:#dfad72;font-size:34px}
+    .heart-doodle{position:absolute;top:31px;right:42px;font-size:51px;color:#d98c9e;transform:rotate(13deg);text-shadow:0 3px 0 rgba(217,140,158,.1);z-index:2}
+    .caption{position:absolute;bottom:34px;left:38px;font:italic 16px "Playfair Display",serif;color:#587d9b;z-index:2}
+    .star-doodle{position:absolute;right:49px;bottom:48px;color:#d8a56e;font-size:34px;z-index:2;animation:starTwinkle 3.2s ease-in-out infinite}
+    @keyframes starTwinkle{0%,100%{opacity:.72;transform:rotate(0) scale(.94)}50%{opacity:1;transform:rotate(18deg) scale(1.08)}}
     .open{border:0;background:none;margin-top:42px;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:15px;color:var(--blue-dark)}
     .envelope{width:174px;height:112px;background:#fffaf0;border:1px solid #d6cbb8;position:relative;display:block;box-shadow:0 9px 20px rgba(53,77,98,.1);transition:transform .3s}
     .open:hover .envelope{transform:translateY(-5px) rotate(-2deg)}
@@ -117,8 +122,8 @@
       .page{min-height:calc(100svh - 135px);padding:34px 0 26px}
       .intro{display:flex;flex-direction:column;align-items:stretch;gap:25px}
       .intro-copy{padding:14px 0 0}
-      .art{height:235px;width:92%;align-self:center}
-      .cat{width:115px;height:115px;font-size:37px}
+      .art{height:255px;width:92%;align-self:center}
+      .cat-badge{width:138px;height:138px}.cat-illustration{width:123px;height:123px}
       .heart-doodle{font-size:40px}
       .letter-card{padding:28px 24px}
       .letter-card h2{font-size:36px;margin-top:28px}
@@ -170,7 +175,24 @@
       <div class="art" aria-hidden="true">
         <span class="tape one"></span><span class="tape two"></span>
         <span class="heart-doodle">♡</span>
-        <span class="cat">૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+        <div class="cat-badge" aria-label="A little illustrated cat">
+          <svg class="cat-illustration" viewBox="0 0 180 180" role="img" aria-label="A sleepy cream-coloured kitten">
+            <ellipse cx="91" cy="151" rx="44" ry="8" fill="#b9cddd" opacity=".48"/>
+            <path d="M119 119 C149 118 153 148 132 151 C119 153 116 140 126 136" fill="none" stroke="#6c7e8c" stroke-width="7" stroke-linecap="round"/>
+            <path d="M53 112 C43 131 51 151 71 153 L110 153 C132 151 139 128 124 111 Z" fill="#fff8ed" stroke="#687d8d" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M49 67 L39 25 Q38 18 47 22 L75 42 Q91 35 108 42 L134 22 Q143 18 141 28 L132 69" fill="#fff8ed" stroke="#687d8d" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M50 48 L47 31 L68 47 Q59 51 50 48 M111 47 L133 30 L128 51 Q119 51 111 47" fill="#e9a8b6"/>
+            <path d="M45 72 C45 48 63 39 91 39 C120 39 137 54 137 80 C137 109 117 124 91 124 C64 124 45 106 45 72Z" fill="#fff9ef" stroke="#687d8d" stroke-width="4.5"/>
+            <path d="M66 82 Q73 91 81 82 M101 82 Q109 91 117 82" fill="none" stroke="#566b7c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M87 94 Q91 98 95 94 Q93 103 91 103 Q88 101 87 94Z" fill="#d98f9c"/>
+            <path d="M91 103 Q85 110 80 105 M91 103 Q97 110 102 105" fill="none" stroke="#687d8d" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="62" cy="99" rx="9" ry="5" fill="#efb5bd" opacity=".7"/>
+            <ellipse cx="120" cy="99" rx="9" ry="5" fill="#efb5bd" opacity=".7"/>
+            <path d="M71 144 Q88 151 107 144" fill="none" stroke="#d9c9b6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M130 42 Q143 35 149 45 Q142 55 130 52Z" fill="#e8a9b8" stroke="#687d8d" stroke-width="2.5"/>
+            <circle cx="148" cy="45" r="4" fill="#f6d5db"/>
+          </svg>
+        </div>
         <span class="caption">a page for the new year</span>
         <span class="star-doodle">✳</span>
       </div>
