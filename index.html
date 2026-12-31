@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaf1f7">
-  <meta name="app-version" content="2027.01-layout-cleanup-1">
+  <meta name="app-version" content="2027.01-hidden-scenes-layout-fix">
   <meta name="description" content="A little New Year story for Amirdha.">
   <title>A little something for Amirdha · 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,14 +27,14 @@
     .progress{display:flex;justify-content:center;gap:7px;padding:23px 0 5px}
     .progress i{width:5px;height:5px;border-radius:9px;background:#b7c7d5;transition:all .3s}
     .progress i.active{width:19px;background:#5d86a9}
-    .page{width:min(100%,1000px);margin:0 auto;min-height:calc(100vh - 150px);padding:48px 0 30px;display:none;flex-direction:column;justify-content:center;animation:arrive .45s ease both}
-    .page.active:not(.intro){display:flex}
-    /* Intro is a real two-column grid. Other story scenes use the shared flex layout. */
-    .page.active.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);align-items:center;justify-content:center;gap:clamp(28px,5vw,72px);min-height:calc(100vh - 160px);padding-block:30px}
-    .page.active.intro .intro-copy{min-width:0;width:100%;max-width:560px;padding:0}
-    .page.active.intro .art{width:100%;max-width:460px;height:clamp(300px,48vh,420px);min-height:300px;justify-self:end}
-    .page.active.intro .cat-badge{width:178px;height:178px}
-    .page.active.intro .cat-illustration{width:154px;height:154px}
+    .page{width:min(100%,1080px);margin:0 auto;min-height:calc(100svh - 160px);padding:42px 0 30px;display:flex;flex-direction:column;justify-content:center;animation:arrive .45s ease both}
+    .page[hidden]{display:none!important}
+    /* Scene visibility is controlled only by the hidden attribute, never by layout classes. */
+    .page.intro{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;justify-content:stretch;gap:clamp(36px,6vw,88px);min-height:calc(100svh - 160px);padding-block:26px}
+    .intro-copy{min-width:0;width:100%;max-width:570px;padding:0;text-align:left}
+    .intro .art{width:100%;max-width:450px;height:clamp(330px,52svh,450px);min-height:330px;justify-self:end}
+    .intro .cat-badge{width:178px;height:178px}
+    .intro .cat-illustration{width:154px;height:154px}
     @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .eyebrow,.kicker{font:10px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7790a4}
     .kicker{margin-bottom:23px}
@@ -127,14 +127,14 @@
       .site{padding:0 20px;background-size:34px 34px}
       header{height:62px}
       .page{min-height:calc(100svh - 135px);padding:34px 0 26px}
-      .page.active.intro{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:22px;min-height:calc(100svh - 145px);padding:24px 0}
-      .page.active.intro .intro-copy{padding:0;width:100%;max-width:none}
-      .page.active.intro .art{height:220px;min-height:220px;width:min(100%,430px);max-width:430px;align-self:center;justify-self:center}
-      .page.active.intro .cat-badge{width:132px;height:132px}
-      .page.active.intro .cat-illustration{width:116px;height:116px}
-      .intro-copy{padding:14px 0 0}
-      .art{height:255px;width:92%;align-self:center}
-      .cat-badge{width:138px;height:138px}.cat-illustration{width:123px;height:123px}
+      .page.intro{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:22px;min-height:calc(100svh - 145px);padding:24px 0}
+      .intro-copy{padding:0;width:100%;max-width:none}
+      .intro .art{height:230px;min-height:230px;width:min(100%,430px);max-width:430px;align-self:center;justify-self:center}
+      .intro .cat-badge{width:132px;height:132px}
+      .intro .cat-illustration{width:116px;height:116px}
+      
+      
+      
       .heart-doodle{font-size:40px}
       .letter-card{padding:28px 24px}
       .letter-card h2{font-size:36px;margin-top:28px}
@@ -209,7 +209,7 @@
       </div>
     </section>
 
-    <section class="page" data-page="1">
+    <section class="page" data-page="1" hidden>
       <div class="kicker">01 / A NOTE TO YOU</div>
       <article class="letter-card">
         <div class="letter-top"><span>31 December, 2026</span><span>✳</span></div>
@@ -221,7 +221,7 @@
       <div class="scene-footer"><button class="next" data-next>There's more <span>→</span></button></div>
     </section>
 
-    <section class="page" data-page="2">
+    <section class="page" data-page="2" hidden>
       <div class="kicker">02 / WISHING YOU WELL</div>
       <div class="wish-layout">
         <div class="wish-art" aria-hidden="true">
@@ -240,7 +240,7 @@
       <div class="scene-footer"><button class="next" data-next>One little interlude <span>→</span></button></div>
     </section>
 
-    <section class="page" data-page="3">
+    <section class="page" data-page="3" hidden>
       <div class="kicker">03 / A SONG FOR THE MOMENT</div>
       <div class="music-card">
         <div class="record-wrap">
@@ -259,7 +259,7 @@
       <audio id="song" src="music/your-song.mp3" loop preload="none"></audio>
     </section>
 
-    <section class="page" data-page="4">
+    <section class="page" data-page="4" hidden>
       <div class="kicker">04 / BEFORE YOU GO</div>
       <div class="question-card">
         <span class="question-heart">♡</span>
@@ -274,7 +274,7 @@
       </div>
     </section>
 
-    <section class="page" data-page="5">
+    <section class="page" data-page="5" hidden>
       <div class="kicker">05 / THE LAST PAGE</div>
       <div class="sparkles" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
       <article class="ending-card">
@@ -299,10 +299,17 @@
       const dots = [...document.querySelectorAll(".progress i")];
       const pageCount = document.getElementById("pageCount");
       let currentPage = 0;
+      pages.forEach((page, i) => {
+        page.hidden = i !== 0;
+        page.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+      });
 
       function showPage(index) {
         currentPage = Math.max(0, Math.min(pages.length - 1, index));
-        pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+        pages.forEach((page, i) => {
+          page.hidden = i !== currentPage;
+          page.setAttribute("aria-hidden", i === currentPage ? "false" : "true");
+        });
         dots.forEach((dot, i) => dot.classList.toggle("active", i <= currentPage));
         pageCount.textContent = String(currentPage + 1).padStart(2, "0") + " / 06";
         window.scrollTo({top: 0, behavior: "smooth"});
